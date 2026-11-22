@@ -18,6 +18,7 @@ content/                  ← EDIT: everything you write
   _data/pages.yml           page titles and search descriptions
   _data/navigation.yml      the menu
   _data/images.yml          image descriptions (alt text)
+  _data/testimonials.yml    testimonials (hidden until one is added)
 assets/images/uploads/    ← your uploaded photos (compressed automatically)
 
 docs/                     guides (start with the numbered ones)

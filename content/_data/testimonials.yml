@@ -1,0 +1,23 @@
+# Testimonials. Nothing shows until at least one is added below; edit in
+# Pages CMS → Testimonials, or here.
+#
+# Before adding one, check the rules: the Florida Board (chapter 491) and
+# most counseling ethics codes restrict testimonials from clients, and never
+# allow asking current or former clients for one. Words from Intentional Peer
+# Support training participants or professional colleagues are safer ground.
+# Always get written permission, and share only what they agreed to.
+#
+# Each testimonial:
+#   quote    the words, without quotation marks
+#   name     how they're credited, e.g. "IPS training participant, 2025"
+#   home     true to show it on the home page
+#   service  optional: also show it on that service's page (the file name in
+#            content/_services without .md, e.g. intentional-peer-support-training)
+
+heading: "Kind Words"
+
+items: []
+#  - quote: "The training changed how I show up for the people I support."
+#    name: "IPS training participant"
+#    home: true
+#    service: intentional-peer-support-training

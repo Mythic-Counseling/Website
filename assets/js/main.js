@@ -79,8 +79,21 @@
   }
 
   function setConsent(value) {
+    var wasGranted = consentGranted();
     try { localStorage.setItem(CONSENT_KEY, value); } catch (e) { /* private mode: applies to this page only */ }
     if (notice) notice.hidden = true;
+    if (value === "granted" && !wasGranted && consentGranted()) {
+      // Reload so Google's calendar and forms start cleanly with the new
+      // choice, reopening the booking dialog (on the same tab) if it was open.
+      var dialogOpen = document.querySelector(".booking-dialog[open]");
+      if (dialogOpen) {
+        var tab = dialogOpen.querySelector('[role="tab"][aria-selected="true"]');
+        history.replaceState(null, "", location.pathname + location.search + "#book" +
+          (tab ? "-" + tab.getAttribute("aria-controls") : ""));
+      }
+      location.reload();
+      return;
+    }
     applyConsent();
     if (value === "granted" && !consentGranted()) {
       // Storage unavailable: still honour the choice on this page.
@@ -100,6 +113,24 @@
       notice.hidden = false;
       notice.querySelector("button").focus();
     }
+  });
+
+  // Links to a heading on the same page glide there instead of jumping, then
+  // move keyboard focus to it. The header's height is left clear by
+  // scroll-padding-top in main.css.
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('a[href*="#"]');
+    if (!link || link.hasAttribute("data-book") || e.defaultPrevented || e.button !== 0 ||
+        e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (link.pathname !== location.pathname || link.host !== location.host || link.hash.length < 2) return;
+    var target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (!target) return;
+    e.preventDefault();
+    setNavOpen(false);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.pushState(null, "", link.hash);
+    if (!target.matches("a, button, input, select, textarea, [tabindex]")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
   });
 
   // Contact form sending into a Google Form (a pre-filled link is set in
@@ -249,7 +280,7 @@
   if (!reduceMotion.matches && "IntersectionObserver" in window) {
     var revealSelector = [
       ".section-head", ".section-title", ".philosophy > *", ".journey > *", ".approach > *",
-      ".service-grid > *", ".approach-band__cols > *", ".topics > *", ".specialties > *",
+      ".service-grid > *", ".testimonials > *", ".approach-band__cols > *", ".topics > *", ".specialties > *",
       ".table-wrap", ".post-list > *", ".post__body > *", ".post-nav", ".contact > *",
       ".closing__inner > *", ".site-footer__inner > *"
     ].join(", ");
@@ -307,7 +338,8 @@
 
   // Every "Book now" button ([data-book]) opens the booking dialog. Its
   // scheduler iframes load on first open. /#book (the old /appointments/
-  // address redirects there) opens it on page load.
+  // address redirects there) opens it on page load, and #book-individual
+  // opens it on that tab.
   var dialog = document.getElementById("booking-dialog");
   if (dialog && typeof dialog.showModal === "function") {
     var opener = null;
@@ -345,11 +377,12 @@
     dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener("close", function () {
       document.body.style.overflow = "";
-      if (location.hash === "#book") history.replaceState(null, "", location.pathname + location.search);
+      if (/^#book/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
       if (opener) opener.focus();
     });
 
-    if (location.hash === "#book") openBooking();
+    var bookHash = location.hash.match(/^#book(?:-([\w-]+))?$/);
+    if (bookHash) openBooking(bookHash[1]);
   }
 
   // Reading progress: the boulder in the header climbs as you scroll down and

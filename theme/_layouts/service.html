@@ -9,7 +9,7 @@ layout: default
 {%- assign services = site.services | sort: "order" -%}
 <section class="page-head page-head--service">
   <div class="page-head__bg" aria-hidden="true">
-    {% include picture.html name="misty-mountain-river" priority="true" decorative="true" class="page-head__bg-img" %}
+    {% include picture.html name="misty-mountain-river" mobile=s.emblem priority="true" decorative="true" class="page-head__bg-img" %}
   </div>
   <div class="container page-head__inner">
     <div class="page-head__text">
@@ -55,6 +55,8 @@ layout: default
 {%- endif %}
 
 {% include approach.html variant="band" %}
+
+{% include testimonials.html service=s.slug %}
 
 <section class="section section--tight" aria-labelledby="others-heading">
   <div class="container">

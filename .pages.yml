@@ -213,6 +213,26 @@ content:
       - { name: updated, label: Last updated, type: date, options: { format: yyyy-MM-dd } }
       - { name: body, label: Text, type: rich-text, options: { format: markdown } }
 
+  - name: testimonials
+    label: Testimonials
+    type: file
+    path: content/_data/testimonials.yml
+    fields:
+      - { name: heading, label: Section heading, type: string }
+      - name: items
+        label: Testimonials
+        description: "Nothing shows until one is added. Check the rules first: Florida's chapter 491 and counseling ethics codes restrict client testimonials and never allow asking current or former clients for one. Get written permission."
+        type: object
+        list: true
+        fields:
+          - { name: quote, label: Words (no quotation marks), type: text, required: true }
+          - { name: name, label: Credited as, type: string }
+          - { name: home, label: Show on the home page, type: boolean, default: true }
+          - name: service
+            label: Also show on this service's page
+            type: select
+            options: { values: ["", free-consultation, individual-counseling, group-counseling, intentional-peer-support-training] }
+
   - name: copy
     label: Page copy
     type: file

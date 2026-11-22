@@ -1,0 +1,25 @@
+{%- comment -%}
+  Testimonials from content/_data/testimonials.yml. Shows nothing until one
+  is added. Param: service (a service's file name; omit for the home page).
+{%- endcomment -%}
+{%- assign t_data = site.data.testimonials -%}
+{%- if include.service -%}
+  {%- assign t_items = t_data.items | where: "service", include.service -%}
+{%- else -%}
+  {%- assign t_items = t_data.items | where: "home", true -%}
+{%- endif -%}
+{%- if t_items.size > 0 %}
+<section class="section section--tight" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <h2 id="testimonials-heading" class="section-title section-title--center">{{ t_data.heading }}</h2>
+    <div class="testimonials">
+      {%- for t in t_items %}
+      <figure class="testimonial">
+        <blockquote>{{ t.quote | markdownify }}</blockquote>
+        {%- if t.name and t.name != "" %}<figcaption>{{ t.name }}</figcaption>{% endif %}
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif -%}

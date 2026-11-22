@@ -47,7 +47,7 @@ The Privacy Policy, Terms and Conditions and Disclaimers (`content/_legal/`) are
 
 - **Articles:** a short essay series on themes you already write about, for example "Rethinking symptoms as human responses," "Living with treatment resistant depression," "ADHD burnout in a neurotypical world," "Chronic illness and meaning," and "What Intentional Peer Support is." Each one becomes a page that search engines and AI assistants can cite.
 - **Privacy notice:** what happens to contact-form and booking data, and the Google Workspace BAA.
-- **Testimonials:** most counseling ethics codes discourage soliciting testimonials from current clients, so check your code before adding any.
+- **Testimonials:** the site has a testimonials block, hidden until one is added (Pages CMS → **Testimonials**, or `content/_data/testimonials.yml`). Each can show on the home page, a service page, or both. Florida's chapter 491 rules and counseling ethics codes restrict client testimonials and never allow asking current or former clients for one, so check before adding any; IPS training participants and colleagues are safer sources. Get written permission.
 
 ## New copy (not on the original Squarespace site)
 

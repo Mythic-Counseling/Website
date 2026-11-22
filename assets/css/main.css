@@ -90,7 +90,7 @@ a { color: var(--clay-deep); text-decoration-thickness: 1px; text-underline-offs
 a:hover { color: var(--ink); }
 
 :focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; border-radius: 4px; }
-main:focus { outline: none; }
+main:focus, [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -341,6 +341,23 @@ main:focus { outline: none; }
 .pull-quote blockquote { margin: 0; font: italic 500 clamp(1.25rem, 1vw + 1rem, 1.55rem)/1.4 var(--font-display); }
 .pull-quote figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--ink-muted); }
 .pull-quote figcaption::before { content: "— "; }
+
+/* Testimonials (content/_data/testimonials.yml) */
+.section-title--center { text-align: center; }
+.testimonials { display: grid; gap: clamp(1rem, 2.5vw, 1.5rem); }
+@media (min-width: 700px) { .testimonials { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); } }
+.testimonial {
+  margin: 0; padding: 1.5rem 1.5rem 1.25rem 3.25rem; position: relative;
+  background: var(--parchment); border-radius: var(--radius-stone);
+}
+.testimonial::before {
+  content: "“"; position: absolute; left: 0.85rem; top: 0.4rem;
+  font: 500 3.4rem/1 var(--font-display); color: var(--clay);
+}
+.testimonial blockquote { margin: 0; font: italic 500 1.2rem/1.45 var(--font-display); }
+.testimonial blockquote p { margin: 0 0 0.5em; }
+.testimonial figcaption { font-size: 0.9rem; color: var(--ink-muted); }
+.testimonial figcaption::before { content: "— "; }
 
 .journey { display: grid; gap: 1.5rem; align-items: center; }
 .journey__media { max-width: 320px; }
@@ -812,16 +829,20 @@ html:active-view-transition-type(page)::view-transition-new(root) { animation: p
 }
 
 /* Phones: decorative artwork steps aside so the words come first. Service
-   cards keep a small round thumbnail beside the title instead of a banner. */
+   cards keep a small round thumbnail beside the title instead of a banner,
+   and the text below runs the card's full width. */
 @media (max-width: 699px) {
   .philosophy__media, .journey__media, .approach__media, .section-head__art,
   .contact__media, .page-head__emblem, .closing__art { display: none; }
   .hero__art { max-width: 300px; }
-  .service-card { display: grid; grid-template-columns: 64px 1fr; gap: 0 1rem; padding: 1.1rem; align-items: start; }
-  .service-card__media { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; }
+  .service-card { display: grid; grid-template-columns: 56px 1fr; gap: 0 0.9rem; padding: 1.1rem; align-items: center; }
+  .service-card__media { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; }
   .service-card__media picture, .service-card__media img { width: 100%; height: 100%; }
   .service-card__media img { aspect-ratio: auto; object-fit: cover; transform: scale(1.6); }
-  .service-card__body { padding: 0; }
+  .service-card__body { display: contents; }
+  .service-card__body > * { grid-column: 1 / -1; }
+  .service-card__body > .service-card__title { grid-column: 2; margin: 0; }
+  .service-card__body > :nth-child(2) { margin-top: 0.75rem; }
   .service-card__title { font-size: 1.25rem; }
   .service-card:hover { transform: none; }
 }

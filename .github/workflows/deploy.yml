@@ -1,6 +1,7 @@
 # Builds and publishes the site to GitHub Pages on every push to main
-# (including saves from Pages CMS), and once a day so posts dated in the future
-# appear on their date. Uploaded images are compressed on the way.
+# (including saves from Pages CMS). It also checks once a day for a post dated
+# that day (a post scheduled ahead), and publishes only if there is one.
+# Uploaded images are compressed on the way.
 # One-time setup: Settings → Pages → Build and deployment → Source: GitHub Actions.
 name: Deploy site
 
@@ -21,7 +22,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Daily runs stop here unless a post is dated today (Florida time), by its
+  # file name or its date: line.
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.due.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: due
+        name: Anything to publish?
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          today=$(TZ=America/New_York date +%F)
+          if ls content/_posts/"$today"-* >/dev/null 2>&1 || grep -rqs "^date: *[\"']\?$today" content/_posts; then
+            echo "A post is dated $today: publishing."
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No post is dated $today: nothing to publish."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: check
+    if: needs.check.outputs.publish == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
