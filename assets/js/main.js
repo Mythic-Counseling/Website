@@ -117,8 +117,8 @@
         if (input.dataset.reach === "phone" && filled(input) && !phoneOk(input.value.trim())) message = input.dataset.invalid;
         input.setCustomValidity(message);
         var optIn = input.parentNode.querySelector("[data-opt-in]");
-        optIn.hidden = !valid(input);
-        if (optIn.hidden) optIn.querySelector("input").checked = false;
+        optIn.classList.toggle("is-open", valid(input));
+        if (!valid(input)) optIn.querySelector("input").checked = false;
       });
       preferred.hidden = count < 2;
       preferred.disabled = count < 2;

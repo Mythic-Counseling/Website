@@ -688,7 +688,17 @@ main > *:nth-child(odd) + *, .site-footer {
 .choice { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.98rem; cursor: pointer; }
 .choice input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0.2rem 0 0; accent-color: var(--clay); }
 .contact-form__choices { gap: 0.6rem; }
-.field__opt-in:not([hidden]) { display: grid; gap: 0.35rem; margin-top: 0.35rem; }
+/* Opt-in boxes fade in and push the fields below down once their field holds
+   a valid address or number. Closed, they're invisible to everyone, including
+   keyboards and screen readers. */
+.field__opt-in {
+  display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; margin-top: 0;
+  transition: grid-template-rows 0.35s ease, opacity 0.35s ease, margin-top 0.35s ease, visibility 0s linear 0.35s;
+}
+/* The padding keeps the checkbox's focus ring clear of the clipping edge. */
+.field__opt-in > div { display: grid; gap: 0.35rem; min-height: 0; overflow: hidden; padding: 6px; margin: -6px; }
+.field__opt-in.is-open { grid-template-rows: 1fr; opacity: 1; visibility: visible; margin-top: 0.35rem; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .field__opt-in { transition: none; } }
 .field .choice { font-size: 0.92rem; }
 
 /* Book Now: the steps above the interest form. */
