@@ -92,9 +92,9 @@ contact:   # the Book Now page (/book-now/) and its interest form
     - title: "Fill out the interest form"
       text: "Request your free 30-minute consultation: tell me how to reach you and a little about what brings you here."
     - title: "I’ll reach out to schedule"
-      text: "Within 48 hours, I’ll contact you the way you prefer to set up a time for your free consultation."
+      text: "Within 48 hours, I’ll contact you to set up a time for your free consultation."
     - title: "We talk by phone"
-      text: "Your free consultation is a 30-minute phone call. If we decide to work together, our sessions take place in person at my office."
+      text: "If we decide to work together, our sessions take place in person at my office."
   email_label: "Email"
   subject: "Interest form"   # subject of the email the form sends
   reach_label: "How can I reach you?"
