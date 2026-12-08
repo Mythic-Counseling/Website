@@ -15,6 +15,10 @@ schema_type: AboutPage
     <div class="page-head__card prose">
       <h1>{{ copy.heading }}</h1>
       {{ copy.body | markdownify }}
+      {%- assign journey = site.posts | where: "url", copy.journey_post | first %}
+      {%- if journey and copy.journey_link and copy.journey_link != "" %}
+      <p><a class="link-arrow" href="{{ journey.url | relative_url }}">{{ copy.journey_link }}</a></p>
+      {%- endif %}
     </div>
   </div>
 </section>

@@ -23,6 +23,6 @@
     {%- endfor %}
     <button class="button" type="submit">{{ nl_copy.button }}</button>
   </form>
-  <p class="newsletter__consent">{{ nl_copy.consent }} <a href="{{ '/privacy-policy/' | relative_url }}">{{ site.data.copy.cookies.policy_link }}</a></p>
+  <p class="newsletter__consent">{{ nl_copy.consent }} <a href="{{ '/privacy-policy/' | relative_url }}">{{ nl_copy.policy_link }}</a></p>
 </aside>
 {%- endif -%}

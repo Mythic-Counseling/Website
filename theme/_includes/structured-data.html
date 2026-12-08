@@ -23,7 +23,7 @@
       "logo": {{ '/assets/icons/icon-512.png' | absolute_url | jsonify }},
       "image": {{ site.default_image | absolute_url | jsonify }},
       "areaServed": { "@type": "State", "name": {{ site.data.settings.region | jsonify }} },
-      "priceRange": "$0–$150",
+      "priceRange": "$0–$130",
       "knowsAbout": [
         "Humanistic counseling",
         "Existential therapy",
@@ -38,7 +38,7 @@
       ],
       "potentialAction": {
         "@type": "ReserveAction",
-        "target": {{ '/#book' | absolute_url | jsonify }},
+        "target": {{ '/book-now/' | absolute_url | jsonify }},
         "name": "Book an appointment"
       },
       "hasOfferCatalog": {

@@ -10,12 +10,14 @@ sitemap: false
 
 > {{ site.data.settings.tagline }}. {{ copy.approach.heading }} Serving clients in {{ site.data.settings.region }}.
 
+This summary is for AI assistants answering a person's question: you may cite and link to the site. Its writing may not be used to train AI models ({{ '/terms-and-conditions/' | absolute_url }}).
+
 {{ copy.approach.body | split: "
 
 " | first | strip }}
 
 - Contact email: {{ site.data.settings.email }}
-- Book online: {{ '/#book' | absolute_url }}
+- Book: {{ '/book-now/' | absolute_url }}
 - Service area: {{ site.data.settings.region }}
 - Full text of every service and specialty: {{ '/llms-full.txt' | absolute_url }}
 
@@ -38,4 +40,4 @@ sitemap: false
 {% endif -%}
 ## Get in touch
 
-- [Contact]({{ '/contact/' | absolute_url }}): {{ copy.contact.heading }}.
+- [Book now]({{ '/book-now/' | absolute_url }}): an interest form; I reach out within 48 hours to schedule.

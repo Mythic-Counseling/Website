@@ -89,4 +89,4 @@ This stops anyone else pointing your domain at their GitHub site.
 2. Old Squarespace addresses (such as `/appointments` and the old service pages) already redirect to their new pages.
 3. **Cancel the Squarespace website plan.** First check where the domain is **registered** (Cloudflare: **Domain Registration**; otherwise probably Squarespace Domains) and make sure that registration stays active and on auto-renew. Website and domain are billed separately.
 4. If a newsletter service is connected, change its RSS feed to `https://mythic-counseling.com/feed.xml` ([guide 4](4-newsletter.md)).
-5. Cancel Acuity only once Google booking works ([guide 2](2-booking-and-forms.md)).
+5. Cancel Acuity once its remaining appointments have passed ([guide 2](2-booking-and-forms.md#8-retire-acuity)).

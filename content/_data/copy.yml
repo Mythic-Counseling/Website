@@ -65,28 +65,45 @@ services_page:
   details_link: "Details"   # NEW
 
 about:
-  heading: "My Personal and Professional Journey"
+  heading: "About Me"
   body: |  # (markdown)
     I bring a unique blend of deep lived experience with mental health challenges, evidence based traditional mental health modalities, and humanistic alternatives to the mainstream system.
-
-    My own mental health journey began **much earlier than** I
+  # Link under the introduction to the blog post telling the full story. The
+  # post is content/_posts/2026-12-08-my-personal-and-professional-journey.md;
+  # empty `journey_link` hides the link.
+  journey_link: "Read my personal and professional journey"
+  journey_post: "/blog/my-personal-and-professional-journey/"
   specialties_heading: "My Specialties"
   specialties_image: olive-vine-column-emblem
   read_more: "Read more"    # NEW
   read_less: "Show less"    # NEW
 
-contact:
+contact:   # the Book Now page (/book-now/) and its interest form
   heading: "Begin Your Path to A More Actualized Self"
   image: contact-illustration
   body: |  # (markdown)
-    Whether you are new to counseling or looking to continue on a journey you’ve already started, making a meaningful connection with a new counselor can feel like a big undertaking. Share your name, email address, and a little about what brings you to counseling or what you'd like to explore, and I'll reach out soon to schedule a brief introductory phone call so we can connect, get to know one another, and talk about how I may be able to support you on whatever step of this journey you find yourself on.
-  submit: "SEND"
-  email_label: "Email"   # NEW
-  # Shown after the form is sent (the original site said "Thank you!").
-  sent: "Thank you! Your message has been sent, and I'll be in touch soon."   # NEW
-  error: "Sorry, your message couldn't be sent. Please email me instead:"   # NEW
-  # NEW — optional "How did you hear about me?" question on the contact form.
-  # Edit, add or remove choices freely; they arrive in the Google Form as text.
+    Whether you are new to counseling or looking to continue on a journey you’ve already started, making a meaningful connection with a new counselor can feel like a big undertaking. Here is how we begin.
+  # The steps shown above the form.
+  steps:
+    - title: "Complete the interest form"
+      text: "Share your name, the best way to reach you, and what you’re interested in. It only takes a few minutes."
+    - title: "We schedule together"
+      text: "Within 48 hours, I’ll reach out personally, by phone or email, to find a time that works for you."
+    - title: "Your first session, in person"
+      text: "We meet for the first time in person at my office."
+  email_label: "Email"
+  subject: "Interest form"   # subject of the email the form sends
+  reach_label: "How can I reach you?"
+  reach_hint: "(a phone number, an email address, or both)"
+  need_contact: "Please give a phone number or an email address."
+  # Asked only when both a phone number and an email address are given.
+  preferred_label: "How would you prefer I contact you?"
+  preferred_options: ["Phone call", "Text message", "Email"]
+  service_label: "I’m interested in"
+  service_placeholder: "Choose one (optional)"
+  message_label: "Anything you’d like me to know? (optional)"
+  message_hint: "Please keep health details for our first conversation."
+  # Optional "How did you hear about me?" question. Edit, add or remove choices freely.
   source_label: "How did you hear about me?"
   source_placeholder: "Choose one (optional)"
   source_options:
@@ -98,21 +115,24 @@ contact:
     - "The blog or newsletter"
     - "Intentional Peer Support community"
     - "Other"
+  optin_label: "Stay in touch (optional)"
+  optin_email: "Email me the newsletter and occasional updates from the practice."
+  optin_sms: "Text me occasional updates from the practice."
+  optin_sms_terms: "By checking the text box, you agree to receive occasional marketing text messages from Mythic Counseling of Florida at the number above. Consent isn’t a condition of receiving services. Message and data rates may apply. Reply STOP to opt out at any time."
+  submit: "SEND"
+  sent: "Thank you! Your form has been sent, and I’ll be in touch within 48 hours."
+  error: "Sorry, your form couldn’t be sent. Please email me instead:"
 
 # Numbering style for the specialty and approach cards: roman, greek or runes.
 numerals: roman
 
-# The booking dialog opened by every "Book now" button.
+# Every "Book now" button links to the Book Now page.
 booking:
-  heading: "Reserve Your Appointment"
-  body: "Secure a time that suits your schedule."
   button: "Book now"
-  close: "Close"
 
 # Band shown above the footer on inner pages.
 closing:
   heading: "Begin Your Mythic Journey"
-  contact_button: "Contact"
 
 service_page:
   others_heading: "Other Services Offered"
@@ -128,18 +148,6 @@ blog:
   newer: "Newer"
   older: "Older"
 
-# NEW — cookie notice (bottom of the page until answered) and the prompts shown
-# before Google's booking calendar or form loads.
-cookies:
-  notice: "This site uses no tracking or advertising cookies. Our booking calendar and forms are provided by Google, which sets its own cookies, so they load only if you allow it."
-  accept: "Allow Google content"
-  decline: "Not now"
-  policy_link: "Privacy Policy"
-  settings: "Cookie settings"
-  embed_prompt: "This is provided by Google, which sets cookies when it loads."
-  embed_load: "Load it here"
-  embed_open: "Open in a new tab"
-
 # NEW — email newsletter signup (blog page, end of each post, /newsletter/).
 # Shown only once a newsletter service is connected in settings.yml.
 newsletter:
@@ -151,6 +159,7 @@ newsletter:
   email_label: "Email address"
   button: "Subscribe"
   consent: "By subscribing you agree to receive these emails. Unsubscribe from any email."
+  policy_link: "Privacy Policy"
   footer_link: "Newsletter"
 
 # NEW — legal pages and footer.
@@ -158,3 +167,5 @@ legal:
   updated: "Last updated"
 footer:
   crisis: "In crisis? Call or text **988** (Suicide & Crisis Lifeline) or call **911**. This site and its inbox are not monitored for emergencies."
+  # Shown beside the copyright line at the bottom of every page.
+  ai_notice: "Content may not be used to train AI models."

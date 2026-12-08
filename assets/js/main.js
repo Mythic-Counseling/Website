@@ -1,4 +1,4 @@
-// Mythic Counseling of Florida — navigation, booking dialog, forms and reading progress.
+// Mythic Counseling of Florida — navigation, the interest form, motion and reading progress.
 (function () {
   "use strict";
 
@@ -53,74 +53,12 @@
     if (!e.target.closest(".site-nav__item--has-menu")) closeSubmenus();
   });
 
-  // Consent for Google's booking calendar and forms. The site sets no cookies
-  // of its own; the visitor's choice is kept in localStorage, the notice asks
-  // until it is answered, and "Cookie settings" in the footer reopens it.
-  var CONSENT_KEY = "mc-consent";
-  var consentListeners = [];
-  var notice = document.querySelector("[data-cookie-notice]");
-
-  function getConsent() {
-    try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
-  }
-  function consentGranted() { return getConsent() === "granted"; }
-
-  function applyConsent() {
-    var granted = consentGranted();
-    document.querySelectorAll("[data-consent-gate]").forEach(function (gate) { gate.hidden = granted; });
-    if (granted) {
-      document.querySelectorAll("iframe[data-consent-src]").forEach(function (frame) {
-        frame.src = frame.getAttribute("data-consent-src");
-        frame.removeAttribute("data-consent-src");
-        frame.hidden = false;
-      });
-    }
-    consentListeners.forEach(function (fn) { fn(granted); });
-  }
-
-  function setConsent(value) {
-    var wasGranted = consentGranted();
-    try { localStorage.setItem(CONSENT_KEY, value); } catch (e) { /* private mode: applies to this page only */ }
-    if (notice) notice.hidden = true;
-    if (value === "granted" && !wasGranted && consentGranted()) {
-      // Reload so Google's calendar and forms start cleanly with the new
-      // choice, reopening the booking dialog (on the same tab) if it was open.
-      var dialogOpen = document.querySelector(".booking-dialog[open]");
-      if (dialogOpen) {
-        var tab = dialogOpen.querySelector('[role="tab"][aria-selected="true"]');
-        history.replaceState(null, "", location.pathname + location.search + "#book" +
-          (tab ? "-" + tab.getAttribute("aria-controls") : ""));
-      }
-      location.reload();
-      return;
-    }
-    applyConsent();
-    if (value === "granted" && !consentGranted()) {
-      // Storage unavailable: still honour the choice on this page.
-      document.querySelectorAll("[data-consent-gate]").forEach(function (gate) { gate.hidden = true; });
-      document.querySelectorAll("iframe[data-consent-src]").forEach(function (frame) {
-        frame.src = frame.getAttribute("data-consent-src");
-        frame.hidden = false;
-      });
-      consentListeners.forEach(function (fn) { fn(true); });
-    }
-  }
-
-  document.addEventListener("click", function (e) {
-    var choice = e.target.closest("[data-consent]");
-    if (choice) setConsent(choice.getAttribute("data-consent"));
-    if (e.target.closest("[data-cookie-settings]") && notice) {
-      notice.hidden = false;
-      notice.querySelector("button").focus();
-    }
-  });
-
   // Links to a heading on the same page glide there instead of jumping, then
   // move keyboard focus to it. The header's height is left clear by
   // scroll-padding-top in main.css.
   document.addEventListener("click", function (e) {
     var link = e.target.closest('a[href*="#"]');
-    if (!link || link.hasAttribute("data-book") || e.defaultPrevented || e.button !== 0 ||
+    if (!link || e.defaultPrevented || e.button !== 0 ||
         e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (link.pathname !== location.pathname || link.host !== location.host || link.hash.length < 2) return;
     var target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
@@ -133,55 +71,78 @@
     target.focus({ preventScroll: true });
   });
 
-  // Contact form sending into a Google Form (a pre-filled link is set in
-  // settings.yml): post the answers to Google in the background, without
-  // cookies, and show the thank-you message here. Google's reply can't be
-  // read across sites, so only a network failure counts as an error.
-  document.querySelectorAll("[data-google-form]").forEach(function (form) {
+  // Book Now interest form. A phone number or an email address is required,
+  // and with both the visitor picks how to be contacted. With an endpoint (the
+  // Google Apps Script in docs/booking-form-email.gs) the answers are posted
+  // there in the background, without cookies, and Google emails them to the
+  // practice; its reply can't be read across sites, so only a network failure
+  // counts as an error. Without one, the answers open in the visitor's email app.
+  document.querySelectorAll("[data-interest-form]").forEach(function (form) {
     var sent = form.querySelector("[data-form-sent]");
     var failed = form.querySelector("[data-form-error]");
     var button = form.querySelector('button[type="submit"]');
+    var reach = form.querySelectorAll("[data-reach]");
+    var preferred = form.querySelector("[data-preferred]");
+    var firstChoice = preferred.querySelector("input");
+
+    function filled(input) { return input.value.trim() !== ""; }
+    function update() {
+      var count = Array.prototype.filter.call(reach, filled).length;
+      reach[0].setCustomValidity(count ? "" : form.dataset.needContact);
+      preferred.hidden = count < 2;
+      preferred.disabled = count < 2;
+      firstChoice.required = count === 2;
+    }
+    reach.forEach(function (input) { input.addEventListener("input", update); });
+    update();
+
+    // ?service=<file name> (from a service's Book now button) preselects it.
+    var wanted = new URLSearchParams(location.search).get("service");
+    var option = wanted && form.querySelector('select[name="service"] option[data-slug="' + wanted.replace(/[^\w-]/g, "") + '"]');
+    if (option) option.selected = true;
+
+    function done() {
+      form.reset();
+      update();
+      sent.hidden = false;
+      sent.focus();
+    }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (form.querySelector(".contact-form__trap input").value) return;
-      button.disabled = true;
       sent.hidden = true;
       failed.hidden = true;
-      fetch(form.action, {
-        method: "POST",
-        mode: "no-cors",
-        credentials: "omit",
-        body: new URLSearchParams(new FormData(form))
-      }).then(function () {
-        form.reset();
-        sent.hidden = false;
-        sent.focus();
-      }).catch(function () {
-        failed.hidden = false;
-      }).then(function () {
-        button.disabled = false;
-      });
-    });
-  });
-
-  // Contact forms without a Google Form configured: turn the submission into a
-  // pre-filled email so nothing is stored by a third party.
-  document.querySelectorAll("[data-contact-form]").forEach(function (form) {
-    var status = form.querySelector("[data-form-sent]");
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
+      if (!form.reportValidity()) return;
       if (form.querySelector(".contact-form__trap input").value) return;
-
       var data = new FormData(form);
-      var name = (data.get("first_name") + " " + data.get("last_name")).trim();
-      var body = "Name: " + name + "\nEmail: " + data.get("email") + "\n\n" + data.get("message");
-      if (data.get("source")) body += "\n\nHow they heard about me: " + data.get("source");
+
+      if (form.dataset.endpoint) {
+        button.disabled = true;
+        fetch(form.dataset.endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          credentials: "omit",
+          body: new URLSearchParams(data)
+        }).then(done).catch(function () {
+          failed.hidden = false;
+        }).then(function () {
+          button.disabled = false;
+        });
+        return;
+      }
+
+      var lines = [];
+      form.querySelectorAll("input[name], select[name], textarea[name]").forEach(function (field) {
+        if (field.name === "website" || field.disabled || !data.get(field.name)) return;
+        if ((field.type === "radio" || field.type === "checkbox") && !field.checked) return;
+        var label = field.type === "radio" ? field.closest("fieldset").querySelector("legend")
+          : field.closest("label") || form.querySelector('label[for="' + field.id + '"]');
+        lines.push(label.textContent.replace(/\s+/g, " ").trim().replace(/[.:]$/, "") + ": " + (field.type === "checkbox" ? "Yes" : data.get(field.name)));
+      });
       window.location.href = "mailto:" + form.dataset.email +
-        "?subject=" + encodeURIComponent(form.dataset.subject) +
-        "&body=" + encodeURIComponent(body);
-      status.hidden = false;
+        "?subject=" + encodeURIComponent(form.dataset.subject + ": " + data.get("first_name") + " " + data.get("last_name")) +
+        "&body=" + encodeURIComponent(lines.join("\n\n"));
+      done();
     });
   });
 
@@ -305,86 +266,6 @@
     });
   }
 
-  // Booking dialog tabs (one per Google appointment schedule).
-  var selectTab = function () {};
-  document.querySelectorAll("[data-tabs]").forEach(function (root) {
-    var tablist = root.querySelector('[role="tablist"]');
-    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-    if (tabs.length < 2) return;
-
-    selectTab = function (name, focus) {
-      var tab = tabs.filter(function (t) { return t.getAttribute("aria-controls") === name; })[0] || tabs[0];
-      tabs.forEach(function (t) {
-        var selected = t === tab;
-        t.setAttribute("aria-selected", String(selected));
-        t.tabIndex = selected ? 0 : -1;
-        document.getElementById(t.getAttribute("aria-controls")).hidden = !selected;
-      });
-      if (focus) tab.focus();
-    };
-
-    tablist.hidden = false;
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () { selectTab(tab.getAttribute("aria-controls")); });
-      tab.addEventListener("keydown", function (e) {
-        var next = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
-        if (next === null) return;
-        e.preventDefault();
-        selectTab(tabs[(next + tabs.length) % tabs.length].getAttribute("aria-controls"), true);
-      });
-    });
-    selectTab(tabs[0].getAttribute("aria-controls"));
-  });
-
-  // Every "Book now" button ([data-book]) opens the booking dialog. Its
-  // scheduler iframes load on first open. /#book (the old /appointments/
-  // address redirects there) opens it on page load, and #book-individual
-  // opens it on that tab.
-  var dialog = document.getElementById("booking-dialog");
-  if (dialog && typeof dialog.showModal === "function") {
-    var opener = null;
-
-    var loadFrames = function () {
-      dialog.querySelectorAll("iframe[data-src]").forEach(function (frame) {
-        frame.src = frame.getAttribute("data-src");
-        frame.removeAttribute("data-src");
-      });
-    };
-    // Until Google content is allowed, the dialog shows only the consent prompt.
-    consentListeners.push(function (granted) {
-      dialog.classList.toggle("is-gated", !granted);
-      if (granted && dialog.open) loadFrames();
-    });
-
-    var openBooking = function (tab) {
-      if (consentGranted()) loadFrames();
-      if (tab) selectTab(tab);
-      setNavOpen(false);
-      dialog.showModal();
-      document.body.style.overflow = "hidden";
-    };
-
-    document.addEventListener("click", function (e) {
-      var trigger = e.target.closest("[data-book]");
-      if (!trigger) return;
-      e.preventDefault();
-      opener = trigger;
-      openBooking(trigger.getAttribute("data-book"));
-    });
-
-    dialog.querySelector("[data-close-dialog]").addEventListener("click", function () { dialog.close(); });
-    // Close when the backdrop (outside the dialog box) is clicked.
-    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener("close", function () {
-      document.body.style.overflow = "";
-      if (/^#book/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
-      if (opener) opener.focus();
-    });
-
-    var bookHash = location.hash.match(/^#book(?:-([\w-]+))?$/);
-    if (bookHash) openBooking(bookHash[1]);
-  }
-
   // Reading progress: the boulder in the header climbs as you scroll down and
   // rolls back when you scroll up.
   var ascent = document.querySelector(".ascent");
@@ -403,7 +284,4 @@
     window.addEventListener("resize", update);
     update();
   }
-
-  applyConsent();
-  if (notice && getConsent() === null) notice.hidden = false;
 })();

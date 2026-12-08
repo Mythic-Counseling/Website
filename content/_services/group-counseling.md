@@ -2,11 +2,11 @@
 title: 90 Minute Group Counseling
 heading: 90 Minute Group Counseling Sessions
 order: 3
-description: "90 minute group counseling, $150 per participant: Celebrating Neurodiversity, Men’s Mental Health, ADHD and Autism, and Complex/Chronic Illness."
+description: "90 minute group counseling, $75 per person: Celebrating Neurodiversity, Men’s Mental Health, ADHD and Autism, and Complex/Chronic Illness."
 duration: 90 minutes
-price_label: $150 per participant per group
-price: "150"
-price_unit: participant per group
+price_label: $75 per person
+price: "75"
+price_unit: person
 emblem: tree-of-life-medallion
 action: form
 form_label: Group Counseling Interest Form

@@ -1,116 +1,86 @@
-# 2. Booking and forms with Google Workspace (replacing Acuity)
+# 2. The Book Now form and Google Workspace
 
-The site's **Book now** buttons and **Contact** form are ready for Google: you create a booking calendar and a form in Google, paste two or three links into the site's settings, and the site switches over by itself. Until then it keeps showing Acuity, so nothing breaks along the way.
+Every **Book now** button leads to the **Book Now** page (`/book-now/`). It explains the three steps (interest form → you reach out within 48 hours to schedule → first session in person at the office) and has the interest form:
 
-Visitors book and submit directly with Google. The website only embeds those pages and stores nothing.
+- name;
+- a phone number, an email address or both (at least one is required; with both, the visitor picks how they'd like to be contacted);
+- the service they're interested in (preselected when they came from a service page);
+- an optional message and "How did you hear about me?";
+- two optional boxes: the email newsletter, and text-message updates.
 
-Plan names and menu labels change over time; check them against Google's current help pages.
+When someone presses **Send**, the form emails everything to **evan@mythic-counseling.com**, from **contact@mythic-counseling.com**, and clears itself. A browser can't send email by itself, so a small **Google Apps Script** on your Workspace account does the sending through Gmail: the message never passes through another company. Until the script is connected, the form opens the visitor's own email app with everything filled in, so nothing breaks in the meantime.
 
-**Order of work:** Google account and BAA (step 1) → booking (2) → contact form (3) → interest forms (4) → paste the links (5) → test (6) → retire Acuity (7).
+The old Contact page now redirects to Book Now. The booking calendar pop-up, Acuity, and the cookie notice are gone from the site.
+
+Menu labels change over time; check them against Google's current help pages.
+
+**Order of work:** account and BAA (step 1) → the contact@ address (2) → the script (3) → connect it (4) → test (5). Then: opt-ins (6), interest forms (7), retiring Acuity (8).
 
 ## 1. Account and HIPAA prerequisites
 
-1. Use a **paid Google Workspace** account on the practice domain (for example `evan@mythic-counseling.com`). Free `@gmail.com` accounts can't sign a BAA.
+1. Use a **paid Google Workspace** account on the practice domain (`evan@mythic-counseling.com`). Free `@gmail.com` accounts can't sign a BAA.
 2. As the Workspace super admin, accept the **HIPAA Business Associate Amendment**: Admin console (admin.google.com) → **Account** → **Account settings** → **Legal and compliance**.
-3. Create every calendar and form below **while signed in to that Workspace account**.
+3. Check Google's **HIPAA Included Functionality** list for Apps Script. The emails themselves land in Gmail, which is covered. The form asks visitors to keep health details for the first conversation either way.
 4. Turn on 2-Step Verification for every account that can see client information.
 
 Whether HIPAA formally applies depends on whether the practice is a covered entity; confirm with a compliance adviser.
 
-## 2. Booking: one appointment schedule per service
+## 2. The contact@ address
 
-Make two schedules: **Free Initial 30 Minute Consultation** and **60 Minute Individual Counseling Sessions**.
+The emails come *from* contact@mythic-counseling.com, so that address must be one Evan's Gmail can send as. An alias is free (no extra license):
 
-1. Open Google Calendar on the business account → **Create** → **Appointment schedule**.
-2. **Title**: the service name exactly as above.
-3. **Appointment duration**: 30 or 60 minutes.
-4. **General availability**: your weekly hours (each schedule can have different hours).
-5. **Scheduling window**, **Adjusted availability**, **Booked appointment settings**: minimum notice, how far ahead people can book, buffer time between appointments, and a maximum per day.
-6. **Calendars checked for availability**: keep the business calendar checked and add any personal calendar whose events should block time. Any *Busy* event on those calendars removes the slot. This is what stops two people taking the same time.
-7. **Booking form**: ask only for first name, last name and email. Don't ask about symptoms or reasons for seeking care. Turn on **email verification** for bookers if offered.
-8. **Location**: add Google Meet for online sessions, or the office address.
-9. **Reminders** (higher tiers): turn on email reminders.
-10. **Payments** (optional; needs a higher tier and a Stripe account): for paid sessions only.
-11. **Save**.
+1. Admin console → **Directory → Users** → Evan → **User information → Alternate email addresses (email aliases)** → add `contact` → **Save**. Mail sent to contact@ now lands in Evan's inbox too.
+2. In Gmail (as evan@): ⚙ → **See all settings → Accounts → Send mail as → Add another email address** → `contact@mythic-counseling.com`, **Treat as an alias** ticked → **Next step**. For a Workspace alias it's added straight away; if Gmail asks for verification, use the code it emails to contact@ (which arrives in the same inbox).
 
-**Copy the embed link** for each schedule:
+If you skip this step, the forms still arrive, sent from evan@ instead.
 
-1. Open the schedule → **Share** → **Website embed** → **Inline booking page** → **Copy**.
-2. Paste it somewhere temporary. It's a block of code; you need only the part inside `src="…"`, which looks like
-   `https://calendar.google.com/calendar/appointments/schedules/AcZssZ…?gv=true`
+## 3. Create the script
 
-Acuity also offers 90- and 120-minute individual sessions. The site currently books only the two above (longer sessions are "by request"). To make longer sessions bookable online, create schedules for them and ask for a tab to be added to the booking window.
+1. Signed in as **evan@mythic-counseling.com**, go to [script.google.com](https://script.google.com) → **New project**.
+2. Click **Untitled project** at the top and name it `Book Now form`.
+3. Delete everything in the editor, then paste the whole of [`docs/booking-form-email.gs`](booking-form-email.gs) from this repository (on GitHub: open the file → **Copy raw file**). The two addresses at the top (`TO` and `FROM`) are where forms go and who they're from; change them here if those ever change.
+4. **Save** (💾).
+5. In the function menu next to **▶ Run**, choose **sendTest** → **Run**. Google asks for permission: **Review permissions** → choose evan@ → **Allow**. The script asks to send email as you; that's what it's for. (If Google warns that the app isn't verified, it's because you wrote it: **Advanced → Go to Book Now form**.)
+6. A test email titled **Interest form: Test Form** should arrive in the inbox within a minute, from contact@.
 
-## 3. The Contact page form
+## 4. Publish it and connect the site
 
-The Contact page keeps its own form, in the site's design. Behind the scenes, each message goes into a Google Form on your Workspace account, so you get an email for every message and a record in Google, covered by the BAA. Visitors never see Google's page.
+1. In the script editor: **Deploy → New deployment** → ⚙ next to "Select type" → **Web app**.
+2. **Execute as:** *Me (evan@mythic-counseling.com)*. **Who has access:** *Anyone*. (This lets website visitors send the form without a Google account. They can only send a form; they can't see anything.)
+3. **Deploy** → copy the **Web app URL**. It looks like `https://script.google.com/macros/s/AKfycb…/exec`.
+4. **Pages CMS** → **Settings** → **Book Now form → Email-sending web app URL** → paste → **Save**. (By hand: `book_endpoint:` under `forms:` in `content/_data/settings.yml`.)
 
-1. In Google Forms on the business account, create a form with exactly these questions, and no others:
-   - **First Name** (short answer, required)
-   - **Last Name** (short answer, required)
-   - **Email** (short answer, required)
-   - **Message** (paragraph, required)
-   - **How did you hear about me?** (short answer, **not** required). The site shows it as a drop-down; its choices are edited in Pages CMS (**Page copy → Contact page**), and the chosen text arrives here. Leave this question out if you don't want it, and the site hides it too.
-2. **Settings**:
-   - **Responses → Collect email addresses**: **Do not collect**. The Email question covers it; any other setting stops the site's form from working.
-   - **Responses → Requires sign in**: leave **Restrict to users in your organization** turned **off**.
-3. **Responses** tab → ⋮ → **Get email notifications for new responses**. This is what sends each message to your business inbox.
-4. Optional: **Responses → Link to Sheets** to keep a spreadsheet of inquiries (also covered by the BAA).
-5. Get the **pre-filled link**, which tells the site where each answer goes:
-   1. ⋮ (top right) → **Get pre-filled link**.
-   2. Type exactly these answers, one per question: **FIRST**, **LAST**, **EMAIL** (just the word, not an email address), **MESSAGE** and **SOURCE**.
-   3. **Get link** → **Copy link**. It looks like
-      `https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&entry.123…=FIRST&entry.456…=LAST&entry.789…=EMAIL&entry.012…=MESSAGE&entry.345…=SOURCE`
+If *Anyone* isn't offered in step 2, the Workspace admin settings don't allow sharing outside mythic-counseling.com. Allow it for Drive and Docs in the Admin console (**Apps → Google Workspace → Drive and Docs → Sharing settings**), then try again.
 
-If you paste the form's ordinary link instead (Send → 🔗), the site shows Google's own form embedded in the page. That works too, but visitors must allow Google content first, and it looks like Google rather than the site.
+**Changing the script later:** paste the new code → **Save** → **Deploy → Manage deployments** → ✏️ → **Version: New version** → **Deploy**. The URL stays the same, so the site needs no change. (**New deployment** would create a new URL.)
 
-## 4. Interest forms (Group Counseling, IPS training)
+## 5. Test
 
-The **Group Counseling Interest Form** and **IPS Core Training Interest Form** buttons already open Google Forms. Open each one: if it was made on a personal Gmail account, make a copy on the Workspace account (⋮ → **Make a copy**), turn on response notifications, and copy its link as in step 3.5.
+From a phone or a private browser window, after the site has published (about two minutes):
 
-## 5. Paste the links into the site
+1. Open the Book Now page and send a test with only a phone number, then one with both a phone number and an email address (the "How would you prefer I contact you?" question should appear).
+2. Each time, the form should clear and show the thank-you message, and an email should arrive within a minute. **Reply** in Gmail should go to the visitor's email address.
+3. If the thank-you shows but nothing arrives: open the script → **Executions** (left sidebar) to see any error, and check that the URL in Settings ends in `/exec`.
 
-**In Pages CMS** (easiest): **Settings (email, booking, forms)** →
+## 6. Opt-ins: newsletter and text messages
 
-- *Free consultation schedule* ← the consultation `src` link
-- *Individual sessions schedule* ← the individual `src` link
-- *Contact page Google Form link* ← the **pre-filled** link from step 3.5
+Each email says whether the visitor ticked **Newsletter and email updates** or **Marketing text messages**. Nothing is added anywhere automatically:
 
-→ **Save**. For new interest forms: **Services** → Group Counseling / Intentional Peer Support → *Interest form link* → **Save**.
+- **Newsletter:** add their email address to your newsletter service ([guide 4](4-newsletter.md)), tagged as coming from the website form.
+- **Text messages:** marketing texts need the person's written consent, which the checkbox and its wording provide (U.S. TCPA rules). Keep the email as your record of it, send texts only through a service that handles STOP replies, and stop as soon as someone asks. Appointment scheduling isn't marketing, so replying to schedule is fine either way.
 
-**Or by hand** in `content/_data/settings.yml`:
+The checkbox wording is in Pages CMS → **Page copy → Book Now page and form**.
 
-```yaml
-booking:
-  google:
-    consultation: "https://calendar.google.com/calendar/appointments/schedules/…?gv=true"
-    individual: "https://calendar.google.com/calendar/appointments/schedules/…?gv=true"
+## 7. Group and IPS interest forms
 
-forms:
-  contact: "https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&entry.…=FIRST&entry.…=LAST&entry.…=EMAIL&entry.…=MESSAGE&entry.…=SOURCE"
-```
+The **Group Counseling Interest Form** and **IPS Core Training Interest Form** buttons on those service pages open Google Forms in a new tab. If either was made on a personal Gmail account, make a copy on the Workspace account (⋮ → **Make a copy**), turn on **Responses → ⋮ → Get email notifications for new responses**, and paste its link in Pages CMS → **Services** → that service → *Interest form link*.
 
-(and `form_url:` in `content/_services/group-counseling.md` and `intentional-peer-support-training.md`), then commit and push.
+## 8. Retire Acuity
 
-What changes on the site:
-
-- **Book now** opens a window with a tab for each Google schedule. The **Book now** button on a service page opens on that service's tab.
-- The Contact page form sends messages straight to your Google Form, and you get an email for each one. Until a link is set, it opens the visitor's own email app instead.
-- The Acuity scheduler disappears from the site as soon as one Google link is set.
-
-## 6. Test before cancelling anything
-
-From a personal account, in a private browser window:
-
-1. Book a consultation through the live site. Check that it appears on the business calendar, that both sides get a confirmation email, and that the slot disappears from the booking page.
-2. Add a *Busy* event to the business calendar; check that its time disappears from booking.
-3. Send a message through the Contact page. Check that you see the thank-you message, that the response appears in the Google Form's **Responses** tab, and that the notification email arrives. If the thank-you shows but no response arrives, recheck step 3.2 and that the four answers in the pre-filled link were typed exactly.
-4. Submit each interest form.
-5. Cancel the test booking and delete the test responses.
-
-## 7. Retire Acuity
+The site no longer links to Acuity.
 
 1. In Acuity, **stop new bookings** (block off all future availability, or turn off the scheduling page), but keep the account while existing appointments are still ahead.
-2. Export upcoming appointments (**Reports → Import/Export**) and add any after the switch date to Google Calendar, so they block availability.
-3. Remove the Acuity links in Settings once you no longer want a fallback: clear *Acuity booking page* and *Acuity embed link*. (With both Google links set they are already unused.)
-4. When the last Acuity appointment has passed, download what you need to keep for your records, then cancel the subscription.
+2. Export upcoming appointments (**Reports → Import/Export**) and add them to Google Calendar.
+3. When the last Acuity appointment has passed, download what you need to keep for your records, then cancel the subscription.
+
+**Scheduling tip:** a Google Calendar **appointment schedule** (Calendar → **Create → Appointment schedule**) gives you a private booking link you can send in your 48-hour reply, so the person picks a time that's free on your calendar.

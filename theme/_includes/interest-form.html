@@ -1,0 +1,88 @@
+{%- comment -%}
+  The Book Now interest form. With `forms.book_endpoint` set in
+  content/_data/settings.yml (the Google Apps Script web app from
+  docs/booking-form-email.gs, see docs/2-booking-and-forms.md), main.js sends
+  the answers there in the background, Google emails them to the practice,
+  and the form clears. While it's empty, the form opens the visitor's email
+  app addressed to site.data.settings.email instead.
+
+  Visitors give a phone number, an email address, or both; with both, they
+  choose how they'd like to be contacted.
+
+  Param: id (unique prefix).
+{%- endcomment -%}
+{%- assign fid = include.id | default: "interest" -%}
+{%- assign form_copy = site.data.copy.contact -%}
+{%- assign endpoint = site.data.settings.forms.book_endpoint | default: "" | strip -%}
+{%- assign form_services = site.services | sort: "order" -%}
+<form class="contact-form" method="post" data-interest-form
+  {%- if endpoint != "" %} action="{{ endpoint }}" target="_blank" data-endpoint="{{ endpoint }}"
+  {%- else %} action="mailto:{{ site.data.settings.email }}" enctype="text/plain"{% endif %}
+      data-email="{{ site.data.settings.email }}" data-subject="{{ form_copy.subject | default: 'Interest form' }}"
+      data-need-contact="{{ form_copy.need_contact }}">
+  <fieldset class="contact-form__name">
+    <legend>Name <span class="required">(required)</span></legend>
+    <div class="field">
+      <label for="{{ fid }}-first">First Name</label>
+      <input id="{{ fid }}-first" name="first_name" type="text" autocomplete="given-name" required>
+    </div>
+    <div class="field">
+      <label for="{{ fid }}-last">Last Name</label>
+      <input id="{{ fid }}-last" name="last_name" type="text" autocomplete="family-name" required>
+    </div>
+  </fieldset>
+  <fieldset class="contact-form__name">
+    <legend>{{ form_copy.reach_label }} <span class="required">{{ form_copy.reach_hint }}</span></legend>
+    <div class="field">
+      <label for="{{ fid }}-email">Email</label>
+      <input id="{{ fid }}-email" name="email" type="email" autocomplete="email" inputmode="email" data-reach>
+    </div>
+    <div class="field">
+      <label for="{{ fid }}-phone">Phone</label>
+      <input id="{{ fid }}-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-reach>
+    </div>
+  </fieldset>
+  <fieldset class="contact-form__choices" data-preferred>
+    <legend>{{ form_copy.preferred_label }}</legend>
+    <div class="choices">
+      {%- for option in form_copy.preferred_options %}
+      <label class="choice"><input type="radio" name="preferred_contact" value="{{ option }}"> {{ option }}</label>
+      {%- endfor %}
+    </div>
+  </fieldset>
+  <div class="field">
+    <label for="{{ fid }}-service">{{ form_copy.service_label }}</label>
+    <select id="{{ fid }}-service" name="service">
+      <option value="">{{ form_copy.service_placeholder }}</option>
+      {%- for s in form_services %}
+      <option data-slug="{{ s.slug }}">{{ s.title }}</option>
+      {%- endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="{{ fid }}-message">{{ form_copy.message_label }}</label>
+    <textarea id="{{ fid }}-message" name="message" rows="5" aria-describedby="{{ fid }}-message-hint"></textarea>
+    <p class="field__hint" id="{{ fid }}-message-hint">{{ form_copy.message_hint }}</p>
+  </div>
+  {%- if form_copy.source_options.size > 0 %}
+  <div class="field">
+    <label for="{{ fid }}-source">{{ form_copy.source_label }}</label>
+    <select id="{{ fid }}-source" name="source">
+      <option value="">{{ form_copy.source_placeholder }}</option>
+      {%- for option in form_copy.source_options %}
+      <option>{{ option }}</option>
+      {%- endfor %}
+    </select>
+  </div>
+  {%- endif %}
+  <fieldset class="contact-form__choices">
+    <legend>{{ form_copy.optin_label }}</legend>
+    <label class="choice"><input type="checkbox" name="newsletter_opt_in" value="Yes"> {{ form_copy.optin_email }}</label>
+    <label class="choice"><input type="checkbox" name="sms_opt_in" value="Yes" aria-describedby="{{ fid }}-sms-terms"> {{ form_copy.optin_sms }}</label>
+    <p class="field__hint" id="{{ fid }}-sms-terms">{{ form_copy.optin_sms_terms }}</p>
+  </fieldset>
+  <p class="contact-form__trap" aria-hidden="true"><label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+  <button class="button" type="submit">{{ form_copy.submit | default: "Submit" }}</button>
+  <p class="contact-form__status" role="status" aria-live="polite" tabindex="-1" data-form-sent hidden>{{ form_copy.sent }}</p>
+  <p class="contact-form__status contact-form__status--error" role="alert" data-form-error hidden>{{ form_copy.error }} <a href="mailto:{{ site.data.settings.email }}">{{ site.data.settings.email }}</a></p>
+</form>

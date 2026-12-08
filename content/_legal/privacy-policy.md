@@ -1,8 +1,8 @@
 ---
 title: Privacy Policy
-description: "How Mythic Counseling of Florida handles information collected through this website: contact and booking forms, the email newsletter, cookies, and your rights."
+description: "How Mythic Counseling of Florida handles information collected through this website: the Book Now interest form, the email newsletter, cookies, and your rights."
 order: 1
-updated: 2026-11-18
+updated: 2026-12-08
 ---
 <!-- DRAFT: written for this site's actual setup; have it reviewed by an attorney before relying on it. -->
 
@@ -16,9 +16,11 @@ This website is operated by Mythic Counseling of Florida ("we", "us"). For any q
 
 **When you browse.** This site has no advertising or social-media trackers, and its fonts and images are served from the site itself. Like every web host, our host, GitHub Pages (GitHub, Inc.), receives technical information such as your IP address, browser type and the page requested, to deliver the site and keep it secure. We also count visits with **Cloudflare Web Analytics**, which uses no cookies, doesn't track you across sites or over time, and gives us only totals: how many visits each page gets, which site referred them, and broad device and country information. We don't receive or use any of this to identify you.
 
-**When you contact us.** The contact form asks for your name, email address and a message, and optionally how you heard about us. It is provided by Google Forms on our Google Workspace account; if the form isn't available, it opens your own email program instead. We use this information only to reply and, if you wish, to arrange an introductory call.
+**When you fill in the Book Now interest form.** It asks for your name and a phone number, an email address or both, and optionally your preferred way to be contacted, the service you're interested in, a message, and how you heard about us. When you press Send, your answers go to our Google Workspace account (through a small Google Apps Script) and arrive as an email in our practice inbox; if that isn't available, the form opens your own email program instead. We use this information only to contact you and schedule your first session.
 
-**When you book an appointment.** Online booking is provided by Google Calendar appointment schedules (and, while we transition, Acuity Scheduling). It collects your name, email address and the time you choose, which we use to schedule and confirm the appointment.
+**If you opt in to updates.** The form has two optional boxes: one to receive the email newsletter and occasional updates, and one to receive occasional text messages. We contact you that way only if you tick the box, and you can stop at any time (unsubscribe from any email, or reply STOP to a text). Your number isn't shared with anyone for their own marketing.
+
+**When you use a group or training interest form.** These links open Google Forms on our Google Workspace account, which collects what you enter there.
 
 **When you subscribe to the newsletter.** We collect your email address, and record when and how you subscribed, through our email newsletter service. We use it only to send the newsletter and any free resource you requested. Every email has an unsubscribe link.
 
@@ -28,25 +30,25 @@ Please don't include details about your health, symptoms or history in website f
 
 ## Cookies and similar technologies
 
-This site sets no cookies of its own. It stores one small item in your browser's local storage: your answer to the cookie notice, so we don't ask again. This is strictly necessary and contains nothing about you.
+This site sets no cookies, and apart from Cloudflare's cookieless visit counter (above) it loads nothing from other companies' servers as you browse: no embedded calendars, videos, social-media buttons or advertising tags. The interest form sends your answers to Google only when you press Send, without cookies. Because nothing is stored on your device, the site has no cookie banner.
 
-The contact form sends what you type to Google Forms only when you press Send, without cookies. The booking calendar is provided by Google too, and when it loads, Google may set cookies and process your IP address under [Google's Privacy Policy](https://policies.google.com/privacy). For that reason it (and any Google form shown embedded in a page) loads only after you agree, either in the cookie notice or when you open it. You can change your choice at any time with **Cookie settings** at the bottom of every page, and you can always book or reach the form in a separate tab, or email us, instead.
+The group and training interest forms open on Google's own site, where [Google's Privacy Policy](https://policies.google.com/privacy) applies.
 
 ## Legal bases (for visitors in the EU, EEA and UK)
 
-- **Consent:** the newsletter, and loading Google's booking calendar and forms. You can withdraw consent at any time.
-- **Steps before entering into a contract:** booking and confirming an appointment.
+- **Consent:** the newsletter and text messages. You can withdraw consent at any time.
+- **Steps before entering into a contract:** the interest form, and scheduling your first session.
 - **Legitimate interests:** replying to inquiries, keeping the website secure, and counting visits in aggregate to improve the site.
 
 ## Who processes your information
 
-We don't sell or rent personal information, and we don't share it for advertising. It is processed on our behalf only by the service providers named above: Google (Workspace, Forms and Calendar), GitHub (hosting), Cloudflare (domain services and visit counts), Acuity Scheduling (booking, during the transition) and our newsletter service. We may also disclose information if the law requires it.
+We don't sell or rent personal information, and we don't share it for advertising. It is processed on our behalf only by the service providers named above: Google (Workspace, including Gmail, Apps Script and Forms), GitHub (hosting), Cloudflare (domain services and visit counts), our newsletter service and, if you opt in to texts, our text-messaging service. We may also disclose information if the law requires it.
 
 These providers are based in, or process data in, the United States. Where information about visitors in the EU, EEA or UK is transferred there, we rely on the safeguards those providers offer, such as the EU–U.S. Data Privacy Framework or Standard Contractual Clauses.
 
 ## How long we keep it
 
-- **Inquiries and booking details** from people who don't become clients: up to two years after our last contact, then deleted.
+- **Interest forms and inquiries** from people who don't become clients: up to two years after our last contact, then deleted.
 - **Newsletter:** until you unsubscribe. After that, we keep only the record needed to make sure you aren't emailed again.
 - **Hosting logs:** held by GitHub under its own retention policy.
 

@@ -13,8 +13,8 @@ content/                  ← EDIT: everything you write
   _services/                one file per service (page, card, menu, prices)
   _specialties/             one file per specialty on the About page
   _legal/                   Privacy Policy, Terms and Conditions, Disclaimers
-  _data/copy.yml            all other page wording (home, about, contact, cookie notice…)
-  _data/settings.yml        email, booking calendars, form links, newsletter service
+  _data/copy.yml            all other page wording (home, about, Book Now page and form…)
+  _data/settings.yml        email, Book Now form connection, newsletter, analytics
   _data/pages.yml           page titles and search descriptions
   _data/navigation.yml      the menu
   _data/images.yml          image descriptions (alt text)
@@ -68,12 +68,12 @@ Each post automatically gets its own page, a card on `/blog/`, a place in the RS
 
 ## Privacy
 
-The site sets no cookies of its own, has no advertising trackers, serves its own fonts, and counts visits with cookieless Cloudflare Web Analytics once a token is set. Google's booking calendar and forms load only after a visitor allows them (the cookie notice, or the prompt shown in their place). The legal pages are drafts awaiting review: see the [checklist](docs/content-recommendations.md#legal-pages).
+The site sets no cookies, has no advertising trackers or embedded third-party content, serves its own fonts, and counts visits with cookieless Cloudflare Web Analytics once a token is set, so it needs no cookie notice. If you ever add an embed (a calendar, video or map), revisit that: see the [developer notes](docs/developer-notes.md). `robots.txt`, page metadata, the footer and the Terms say the site's writing may not be used to train AI. The legal pages are drafts awaiting review: see the [checklist](docs/content-recommendations.md#legal-pages).
 
 ## Guides
 
 1. [Publishing and the domain](docs/1-publishing-and-domain.md): how changes go live, undoing one, finishing the GitHub setup, connecting mythic-counseling.com
-2. [Booking and forms with Google Workspace](docs/2-booking-and-forms.md): replacing Acuity
+2. [The Book Now form and Google Workspace](docs/2-booking-and-forms.md): emailing the interest form to the practice, opt-ins, retiring Acuity
 3. [Editing tools: Pages CMS, Obsidian, VS Code](docs/3-editing-tools.md), including the live preview
 4. [Newsletter and free offer](docs/4-newsletter.md)
 5. [Getting found](docs/5-getting-found.md): Google Business Profile, Search Console, directories, visitor analytics, and Google Ads done carefully

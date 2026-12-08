@@ -23,7 +23,7 @@ All three edit the same files in the same GitHub repository, so you can mix them
 **Using it.** The sidebar matches the `content/` folder:
 
 - **Blog posts**: write, schedule (set a future publish date) or keep as a draft (**Published** off).
-- **Settings**: email, booking calendar links, contact form link.
+- **Settings**: email, the Book Now form connection, newsletter, analytics.
 - **Page titles and search descriptions**: what Google shows for each main page.
 - **Services**, **Specialties**, **Page copy**: all other wording.
 - **Media**: uploaded images.

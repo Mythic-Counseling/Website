@@ -61,7 +61,7 @@ content:
         options: { format: markdown, media: uploads }
 
   - name: settings
-    label: Settings (email, booking, forms)
+    label: Settings (email, Book Now form, analytics)
     type: file
     path: content/_data/settings.yml
     fields:
@@ -69,24 +69,14 @@ content:
       - { name: region, label: Service area, type: string }
       - { name: tagline, type: string }
       - { name: description, label: Site description for search engines (about 160 characters), type: text }
-      - name: booking
-        type: object
-        fields:
-          - name: google
-            label: Google Calendar booking pages
-            type: object
-            fields:
-              - { name: consultation, label: Free consultation schedule (embed link), type: string }
-              - { name: individual, label: Individual sessions schedule (embed link), type: string }
-          - { name: acuity_url, label: Acuity booking page (used while the Google links are empty), type: string }
-          - { name: acuity_embed_url, label: Acuity embed link, type: string }
       - name: forms
+        label: Book Now form
         type: object
         fields:
-          - name: contact
-            label: Contact page Google Form link
+          - name: book_endpoint
+            label: Email-sending web app URL
             type: string
-            description: The pre-filled link with the answers FIRST, LAST, EMAIL, MESSAGE and SOURCE (docs/2-booking-and-forms.md, step 3).
+            description: The Google Apps Script web app URL ending in /exec (docs/2-booking-and-forms.md). Empty makes the form open the visitor's email app instead.
       - name: analytics
         label: Visitor analytics
         type: object
@@ -139,6 +129,7 @@ content:
           - { name: seo_title, label: Browser tab title (optional), type: string }
           - { name: description, label: Search description (about 160 characters), type: text }
       - name: contact
+        label: Book Now page
         type: object
         fields:
           - { name: title, type: string }
@@ -169,10 +160,9 @@ content:
       - { name: price, label: Price number for search engines, type: string }
       - { name: price_unit, label: Price unit (hour / session), type: string }
       - name: action
-        label: How to begin
+        label: How to begin (book = Book Now page, form = interest form link)
         type: select
         options: { values: [book, form] }
-      - { name: booking_tab, label: Booking calendar (consultation / individual), type: string }
       - { name: form_label, label: Interest form button, type: string }
       - { name: form_url, label: Interest form link, type: string }
       - { name: emblem, label: Emblem image key (see content/_data/images.yml), type: string }
@@ -295,42 +285,61 @@ content:
         fields:
           - { name: heading, type: string }
           - { name: body, label: Body (markdown), type: text }
+          - { name: journey_link, label: Link to the journey blog post (empty hides it), type: string }
+          - { name: journey_post, label: Address of that post, type: string }
           - { name: specialties_heading, type: string }
           - { name: specialties_image, label: Specialties image key, type: string }
           - { name: read_more, type: string }
           - { name: read_less, type: string }
       - name: contact
-        label: Contact page
+        label: Book Now page and form
         type: object
         fields:
           - { name: heading, type: string }
           - { name: image, label: Image key, type: string }
-          - { name: body, label: Body (markdown), type: text }
-          - { name: submit, label: Button, type: string }
+          - { name: body, label: Introduction (markdown), type: text }
+          - name: steps
+            label: Steps above the form
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string }
+              - { name: text, type: text }
           - { name: email_label, label: Email card label, type: string }
-          - { name: sent, label: Message after sending, type: string }
-          - { name: error, label: Message if sending fails, type: string }
+          - { name: subject, label: Subject of the emailed form, type: string }
+          - { name: reach_label, label: Phone/email question, type: string }
+          - { name: reach_hint, label: Its hint, type: string }
+          - { name: need_contact, label: Message when neither is given, type: string }
+          - { name: preferred_label, label: Preferred-contact question (shown when both are given), type: string }
+          - { name: preferred_options, label: Its choices, type: string, list: true }
+          - { name: service_label, label: Service question, type: string }
+          - { name: service_placeholder, label: Its first (empty) choice, type: string }
+          - { name: message_label, label: Message question, type: string }
+          - { name: message_hint, label: Its hint, type: string }
           - { name: source_label, label: '"How did you hear about me?" question', type: string }
           - { name: source_placeholder, label: Its first (empty) choice, type: string }
           - { name: source_options, label: Its choices, type: string, list: true }
+          - { name: optin_label, label: Stay-in-touch heading, type: string }
+          - { name: optin_email, label: Newsletter checkbox, type: string }
+          - { name: optin_sms, label: Text-message checkbox, type: string }
+          - { name: optin_sms_terms, label: Text-message consent wording, type: text }
+          - { name: submit, label: Button, type: string }
+          - { name: sent, label: Message after sending, type: string }
+          - { name: error, label: Message if sending fails, type: string }
       - name: numerals
         label: Card numbering
         type: select
         options: { values: [roman, greek, runes] }
       - name: booking
-        label: Booking dialog
+        label: Book now buttons
         type: object
         fields:
-          - { name: heading, type: string }
-          - { name: body, type: text }
           - { name: button, label: Button text used site-wide, type: string }
-          - { name: close, type: string }
       - name: closing
         label: Closing band (inner pages)
         type: object
         fields:
           - { name: heading, type: string }
-          - { name: contact_button, type: string }
       - name: service_page
         label: Service pages
         type: object
@@ -348,18 +357,6 @@ content:
           - { name: back, label: Link back to the blog, type: string }
           - { name: newer, type: string }
           - { name: older, type: string }
-      - name: cookies
-        label: Cookie notice
-        type: object
-        fields:
-          - { name: notice, type: text }
-          - { name: accept, label: Allow button, type: string }
-          - { name: decline, label: Decline button, type: string }
-          - { name: policy_link, label: Privacy policy link text, type: string }
-          - { name: settings, label: Footer "Cookie settings" link, type: string }
-          - { name: embed_prompt, label: Prompt before Google calendar/form loads, type: string }
-          - { name: embed_load, label: Load button, type: string }
-          - { name: embed_open, label: Open-in-new-tab link, type: string }
       - name: newsletter
         label: Newsletter signup
         type: object
@@ -370,6 +367,7 @@ content:
           - { name: email_label, type: string }
           - { name: button, type: string }
           - { name: consent, label: Consent line under the form, type: text }
+          - { name: policy_link, label: Privacy policy link text, type: string }
           - { name: footer_link, label: Footer link text, type: string }
       - name: legal
         label: Legal pages
@@ -380,3 +378,4 @@ content:
         type: object
         fields:
           - { name: crisis, label: "Crisis line (markdown)", type: text }
+          - { name: ai_notice, label: "AI-training notice beside the copyright line (empty hides it)", type: string }

@@ -11,9 +11,8 @@ price: "0"
 price_unit: consultation
 emblem: olive-cairn-emblem
 # Length and price appear as chips; leave either out to hide it.
-# How to begin: "book" opens the booking dialog; "form" links to forms_url
+# How to begin: "book" links to the Book Now page; "form" links to form_url
 action: book
-booking_tab: consultation
 service_type: Counseling consultation
 ---
 An introductory one-on-one session to get to know one another. If you decide to work with me, we will develop a personalized wellness roadmap.

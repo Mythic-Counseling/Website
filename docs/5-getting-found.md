@@ -60,7 +60,7 @@ Doctors and psychiatrists (especially for treatment-resistant depression), local
 
 Three sources together tell you everything you need, without tracking anyone:
 
-1. **"How did you hear about me?"** on the contact form, collected in your Google Form. Edit the choices in Pages CMS → **Page copy → Contact page**. Ask the same question in the free consultation.
+1. **"How did you hear about me?"** on the Book Now form; the answer is in each form email. Edit the choices in Pages CMS → **Page copy → Book Now page and form**. Ask the same question in the free consultation.
 2. **Cloudflare Web Analytics**: visits per page, where visitors came from, and devices. No cookies and no personal data, so it doesn't need consent. To turn it on:
    1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Analytics & Logs → Web Analytics** (or search "Web Analytics") → **Add a site**.
    2. Enter the site's address (the github.io address for now; add the domain later) and choose the **JavaScript snippet** option.
@@ -75,7 +75,7 @@ Look at them together once a month. People finding you but not getting in touch?
 Ads can work for therapists, but health care brings limits:
 
 - **Search ads only.** Your ad appears when someone searches for something you offer. Google doesn't allow targeting people by health condition, so "remarketing" (following site visitors around the web with ads) is off the table.
-- **No tracking pixels on the site.** Ad platforms' conversion pixels on a health website can disclose sensitive information. U.S. regulators have taken action over this: the FTC fined BetterHelp $7.8M, and HHS has HIPAA guidance on online tracking. The site's cookie notice and Privacy Policy also promise no advertising trackers. Measure results with the "How did you hear about me?" answers and the number of booked consultations instead.
+- **No tracking pixels on the site.** Ad platforms' conversion pixels on a health website can disclose sensitive information. U.S. regulators have taken action over this: the FTC fined BetterHelp $7.8M, and HHS has HIPAA guidance on online tracking. The site's Privacy Policy also promises no advertising trackers, and adding one would bring back the need for a cookie banner. Measure results with the "How did you hear about me?" answers and the number of booked consultations instead.
 - **Setup:**
   - Campaign type **Search**, location **Florida** (people *in* Florida, not "interested in").
   - Keywords narrow and specific, in phrase or exact match: "therapist for treatment resistant depression", "ADHD counselor Florida", "intentional peer support training".

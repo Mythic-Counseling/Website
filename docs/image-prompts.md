@@ -26,7 +26,7 @@ Every emblem on the site shares these traits. Keep them in every prompt:
 | 1 | `oil-lamp-emblem.png` | "An ancient Greek clay oil lamp with a single steady flame, resting on an open scroll" — reflection and well-being as an art | Home → My Philosophy (currently the profile head) | `content/_data/copy.yml` → `home.philosophy.image` |
 | 2 | `mountain-path-emblem.png` | "A winding stone path climbing a gentle mountain toward a small classical temple at the summit, a rising sun behind" — the journey of counseling | Services page → approach (currently the tree of life medallion) | `content/_data/copy.yml` → `approach.image` |
 | 3 | `labyrinth-thread-emblem.png` | "A circular classical labyrinth seen from above, with a single golden thread (Ariadne's thread) tracing a path from the entrance toward the centre" — finding a way through difficult experiences | About → My Specialties (currently the olive column) | `content/_data/copy.yml` → `about.specialties_image` |
-| 4 | `open-doorway-emblem.png` | "An open classical stone archway with two steps, warm light spilling through, an olive vine growing up one side" — beginning, an invitation | Contact page (currently the stock photo of a surgeon) | `content/_data/copy.yml` → `contact.image` |
+| 4 | `open-doorway-emblem.png` | "An open classical stone archway with two steps, warm light spilling through, an olive vine growing up one side" — beginning, an invitation | Book Now page (currently the stock photo of a surgeon) | `content/_data/copy.yml` → `contact.image` |
 
 Optional fifth image: `two-cups-emblem.png`, "two simple clay cups side by side on a low table" (a conversation), to replace the stock interior photo behind the closing "Begin Your Mythic Journey" band.
 

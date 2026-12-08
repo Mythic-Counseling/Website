@@ -2,7 +2,7 @@
 title: Terms and Conditions
 description: "The terms for using the Mythic Counseling of Florida website, its blog, newsletter and free resources."
 order: 2
-updated: 2026-11-18
+updated: 2026-12-08
 ---
 <!-- DRAFT: have this reviewed by an attorney before relying on it. -->
 
@@ -20,7 +20,7 @@ The site is intended for adults aged 18 or older. Counseling services are subjec
 
 ## Appointments
 
-Booking a time through the site reserves that time. Fees, cancellations and everything else about counseling services are governed by the agreements you receive at intake, not by these terms.
+Sending the interest form on the Book Now page doesn't book a time: we'll contact you to schedule. Fees, cancellations and everything else about counseling services are governed by the agreements you receive at intake, not by these terms.
 
 ## Using the site
 
@@ -34,6 +34,10 @@ You may use the site for personal, non-commercial purposes. Please don't:
 
 The writing, artwork, logo and design of the site belong to Mythic Counseling of Florida or its licensors and are protected by copyright and trademark law. You may share links, and quote short passages with credit and a link back. Any other use needs our written permission.
 
+## Artificial intelligence
+
+The site's content may not be collected, copied or used, by any automated means, to train, fine-tune or evaluate artificial intelligence or machine-learning models, or to build datasets for that purpose. For visitors and services subject to EU law, this is an express reservation of rights under Article 4(3) of Directive (EU) 2019/790 (text and data mining). AI tools that look up a page to answer a person's question may quote short passages with a link back, as above.
+
 ## Newsletter and free resources
 
 If you subscribe, you'll receive occasional emails, and you can unsubscribe at any time. A free resource offered in exchange for subscribing is licensed to you for your own personal use. Please don't resell, republish or share it in bulk, or present it as your own work.
@@ -44,7 +48,7 @@ Please don't send health information or anything confidential through website fo
 
 ## Other websites and services
 
-The site links to, and embeds, services run by others, such as Google Calendar and Google Forms. We don't control them and aren't responsible for their content or practices; their own terms and privacy policies apply.
+The site links to services run by others, such as the Google Forms used for group and training interest. We don't control them and aren't responsible for their content or practices; their own terms and privacy policies apply.
 
 ## No warranties
 

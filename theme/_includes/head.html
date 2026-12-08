@@ -27,6 +27,11 @@
 <meta name="description" content="{{ description | escape }}">
 <link rel="canonical" href="{{ canonical }}">
 <meta name="robots" content="{{ robots }}">
+{%- comment -%} Not for AI training: the W3C TDM reservation (EU text-and-data-mining
+     opt-out) and the noai convention; robots.txt names the crawlers. {%- endcomment %}
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="{{ '/terms-and-conditions/' | absolute_url }}">
 <meta name="author" content="{{ site.title }}">
 <meta name="theme-color" content="#f3e7cf">
 <meta name="format-detection" content="telephone=no">

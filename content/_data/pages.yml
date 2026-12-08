@@ -15,7 +15,7 @@ home:
 services:
   title: "Services Offered"
   seo_title: "Services"
-  description: "Counseling services in Florida: free 30 minute consultation, 60 minute individual counseling ($130), 90 minute group counseling ($150) and Intentional Peer Support training."
+  description: "Counseling services in Florida: free 30 minute consultation, 60 minute individual counseling ($130), 90 minute group counseling ($75 per person) and Intentional Peer Support training."
 
 about:
   title: "About"
@@ -26,9 +26,9 @@ blog:
   title: "Blog"
   description: "Writing from Mythic Counseling of Florida on humanistic counseling, meaning, neurodiversity, depression and the work of being human."
 
-contact:
-  title: "Contact"
-  description: "Share your name, email, and what brings you to counseling, and I'll reach out to schedule a brief introductory phone call."
+contact:   # the Book Now page
+  title: "Book Now"
+  description: "Begin counseling with Mythic Counseling of Florida: complete a short interest form, and I'll reach out within 48 hours to schedule your first session, in person at my office."
 
 newsletter:
   title: "Newsletter"

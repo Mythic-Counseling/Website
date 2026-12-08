@@ -9,7 +9,7 @@ form_url: "https://docs.google.com/forms/d/e/1FAIpQLSfJbXN4H5pAM3Z-CP7NRwNLcC3Hf
 emblem: olive-vine-column-emblem
 service_type: Intentional Peer Support training
 # Shown under the interest-form button
-note: "When sufficient interest for organizing a training cohort is established, official listings and information will become available at: [https://intentionalpeersupport.org/](https://intentionalpeersupport.org/)"
+note: "When sufficient interest for organizing a training cohort is established, official listings and information will become available at: [https://intentionalpeersupport.org/](https://intentionalpeersupport.org/){:target=\"_blank\" rel=\"noopener\"}"
 ---
 Trainings and certification in Intentional Peer Support are available by request.
 

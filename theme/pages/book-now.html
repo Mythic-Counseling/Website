@@ -1,5 +1,5 @@
 ---
-permalink: /contact/
+permalink: /book-now/
 page_key: contact
 body_class: contact
 schema_type: ContactPage
@@ -11,7 +11,18 @@ closing: false
     <div class="contact__main">
       <h1 id="contact-heading">{{ copy.heading }}</h1>
       <div class="lead">{{ copy.body | markdownify }}</div>
-      {% include contact-form.html google_form=site.data.settings.forms.contact id="contact" submit=copy.submit subject="Contact form" %}
+      {%- if copy.steps.size > 0 %}
+      <ol class="steps">
+        {%- for step in copy.steps %}
+        <li class="steps__item">
+          <span class="steps__number" aria-hidden="true">{% include numeral.html n=forloop.index %}</span>
+          <h2 class="steps__title">{{ step.title }}</h2>
+          <p>{{ step.text }}</p>
+        </li>
+        {%- endfor %}
+      </ol>
+      {%- endif %}
+      {% include interest-form.html id="interest" %}
     </div>
     <aside class="contact__aside">
       <figure class="contact__media">
@@ -20,7 +31,6 @@ closing: false
       <div class="contact__card">
         <p class="eyebrow">{{ copy.email_label }}</p>
         <p><a href="mailto:{{ site.data.settings.email }}">{{ site.data.settings.email }}</a></p>
-        {% include book-button.html %}
       </div>
     </aside>
   </div>

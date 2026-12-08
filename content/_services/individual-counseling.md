@@ -9,7 +9,6 @@ price: "130"
 price_unit: hour
 emblem: tree-of-life-profile-emblem
 action: book
-booking_tab: individual
 service_type: Individual counseling
 ---
 Standard 60-minute individual counseling. Longer sessions are available by request.

@@ -17,17 +17,17 @@ How the site is put together, for changing the design or behaviour. For editing 
 | `preview.cmd` | Windows live preview: installs Ruby+DevKit (winget) and Jekyll on first run, then `jekyll serve --livereload --drafts --baseurl "" --open-url` |
 | `_config.yml` | `url`/`baseurl`, timezone, and the folder mapping: `collections_dir: content`, `data_dir: content/_data`, `layouts_dir: theme/_layouts`, `includes_dir: theme/_includes` |
 | `content/` | Collections (`_posts`, `_drafts`, `_services`, `_specialties`, `_legal`) and data. `_templates/` holds the Obsidian post template and is not built |
-| `content/_data/settings.yml` | Practice details, booking, form and newsletter links (`site.data.settings.*`) |
+| `content/_data/settings.yml` | Practice details, the Book Now form endpoint, newsletter and analytics (`site.data.settings.*`) |
 | `content/_data/pages.yml` | Title, `seo_title` and description for each main page, looked up by the page's `page_key` in `theme/_includes/head.html` |
-| `theme/pages/` | Home, Services, About, Contact, Blog, Newsletter and 404 templates (each sets its `permalink`) |
+| `theme/pages/` | Home, Services, About, Book Now, Blog, Newsletter and 404 templates (each sets its `permalink`) |
 | `theme/_layouts/` | `default`, `service`, `post`, `legal`, `redirect` |
-| `theme/_includes/` | Header (with the reading-progress boulder), footer, booking dialog, cookie notice and consent prompts, newsletter signup, cards, picture, SEO head and JSON-LD |
+| `theme/_includes/` | Header (with the reading-progress boulder), footer, Book Now interest form, testimonials, newsletter signup, cards, picture, SEO head and JSON-LD |
 | `assets/fonts/` | Self-hosted EB Garamond and Source Sans 3 (variable WOFF2, SIL OFL) |
 | `theme/seo/` | `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `feed.xml`, `site.webmanifest`, all generated from content |
 | `theme/redirects/` | Old Squarespace URLs and `/appointments/` → new pages |
 | `theme/scripts/` | `optimize-images.sh` (artwork → responsive WebP/PNG), `compress-uploads.sh`, `extract-logo-art.py` |
 | `assets/css/main.css` | All styles. Colours and fonts are tokens at the top; breakpoints at 700, 900 and 1100 px |
-| `assets/js/main.js` | Menu, consent, booking dialog and tabs, contact-form fallback, accordions, specialty animation, scroll reveal, reading progress |
+| `assets/js/main.js` | Menu, smooth in-page scrolling, the interest form (validation, sending, email fallback), accordions, specialty animation, scroll reveal, reading progress |
 | `assets/images/original/` | Master artwork (not deployed) |
 | `docs/reference/squarespace-export/` | The original saved Squarespace pages, for checking wording |
 
@@ -38,8 +38,10 @@ How the site is put together, for changing the design or behaviour. For editing 
 - Empty settings may arrive as `""` or `null` from the CMS, so test with `x and x != ""`. Liquid's `blank` doesn't work in plain Jekyll.
 - A post's `image` is either a key in `content/_data/images.yml` or a path such as `/assets/images/uploads/x.jpg`. `post.html` also rewrites the relative `src="assets/…"` paths that Obsidian writes.
 - The Blog menu item (`requires: posts`) and `/blog/` indexing (`noindex_when_empty`) switch on with the first post. The newsletter signup, `/newsletter/` (`noindex_unless_newsletter`) and its footer link switch on when `settings.newsletter.action` is set.
-- **Analytics:** Cloudflare Web Analytics beacon in `head.html`, only when `settings.analytics.cloudflare_token` is set and `jekyll.environment` is `production` (GitHub's build), so local previews aren't counted. It's cookieless, so it isn't behind the consent prompt; it is named in the Privacy Policy.
-- **Consent:** no third-party request is made on page load other than the analytics beacon (fonts are self-hosted in `assets/fonts/`). Google iframes use `data-consent-src` (forms) or `data-src` (booking dialog) and load only after consent. `main.js` keeps the choice in `localStorage` (`mc-consent`), shows `cookie-notice.html` until answered, and swaps `consent-gate.html` prompts for the iframes. Any new third-party embed should follow the same pattern.
+- **Analytics:** Cloudflare Web Analytics beacon in `head.html`, only when `settings.analytics.cloudflare_token` is set and `jekyll.environment` is `production` (GitHub's build), so local previews aren't counted. It's cookieless; it is named in the Privacy Policy.
+- **No cookies, no consent banner:** no third-party request is made on page load other than the analytics beacon (fonts are self-hosted in `assets/fonts/`), and nothing is stored in the browser. A third-party embed (calendar, video, map) would set cookies and need a consent mechanism again (the commit history before the Book Now page has one: `cookie-notice.html`, `consent-gate.html` and the consent code in `main.js`).
+- **Book Now form:** `interest-form.html` + `main.js` post `application/x-www-form-urlencoded` with `fetch(..., {mode: "no-cors"})` to `settings.forms.book_endpoint`, a Google Apps Script web app (`docs/booking-form-email.gs`) that sends the email with `GmailApp`. The response is opaque, so only network errors are reported. Field names are shared between the two files. `?service=<slug>` preselects the service.
+- **AI training opt-out:** `theme/seo/robots.txt` disallows training crawlers and allows AI search/answer agents; `head.html` adds `noai` and the W3C `tdm-reservation` meta; the Terms carry the reservation of rights.
 - Includes share Liquid variables with the page that includes them, so includes used inside page content use prefixed names (`gate_copy`, `nl_copy`), not `copy`.
 
 ## Artwork
