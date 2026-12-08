@@ -37,7 +37,7 @@
     <div class="field">
       <label for="{{ fid }}-email">Email</label>
       <input id="{{ fid }}-email" name="email" type="email" autocomplete="email" inputmode="email" data-reach="email">
-      <div class="field__opt-in" data-opt-in><div>
+      <div class="slide-in field__opt-in" data-opt-in><div>
         <label class="choice"><input type="checkbox" name="newsletter_opt_in" value="Yes"> {{ form_copy.optin_email }}</label>
       </div></div>
     </div>
@@ -45,20 +45,22 @@
       <label for="{{ fid }}-phone">Phone</label>
       <input id="{{ fid }}-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-reach="phone"
              data-invalid="{{ form_copy.phone_invalid }}">
-      <div class="field__opt-in" data-opt-in><div>
+      <div class="slide-in field__opt-in" data-opt-in><div>
         <label class="choice"><input type="checkbox" name="sms_opt_in" value="Yes" aria-describedby="{{ fid }}-sms-terms"> {{ form_copy.optin_sms }}</label>
         <p class="field__hint" id="{{ fid }}-sms-terms">{{ form_copy.optin_sms_terms }}</p>
       </div></div>
     </div>
   </fieldset>
-  <fieldset class="contact-form__choices" data-preferred>
-    <legend>{{ form_copy.preferred_label }}</legend>
-    <div class="choices">
-      {%- for option in form_copy.preferred_options %}
-      <label class="choice"><input type="radio" name="preferred_contact" value="{{ option }}"> {{ option }}</label>
-      {%- endfor %}
-    </div>
-  </fieldset>
+  <div class="slide-in contact-form__preferred" data-preferred><div>
+    <fieldset class="contact-form__choices">
+      <legend>{{ form_copy.preferred_label }}</legend>
+      <div class="choices">
+        {%- for option in form_copy.preferred_options %}
+        <label class="choice"><input type="radio" name="preferred_contact" value="{{ option }}"> {{ option }}</label>
+        {%- endfor %}
+      </div>
+    </fieldset>
+  </div></div>
   <div class="field">
     <label for="{{ fid }}-service">{{ form_copy.service_label }}</label>
     <select id="{{ fid }}-service" name="service">

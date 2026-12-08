@@ -682,23 +682,30 @@ main > *:nth-child(odd) + *, .site-footer {
 .contact-form__status { font-weight: 600; color: var(--clay-deep); }
 .contact-form__status--error { color: #8a2a1c; }
 .contact-form .button:disabled { opacity: 0.6; cursor: progress; }
-.contact-form fieldset[hidden] { display: none; }
 .field__hint { margin: 0; font-size: 0.88rem; color: var(--ink-muted); }
 .choices { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .choice { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.98rem; cursor: pointer; }
 .choice input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0.2rem 0 0; accent-color: var(--clay); }
 .contact-form__choices { gap: 0.6rem; }
-/* Opt-in boxes fade in and push the fields below down once their field holds
-   a valid address or number. Closed, they're invisible to everyone, including
-   keyboards and screen readers. */
-.field__opt-in {
-  display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; margin-top: 0;
+/* Parts of the form that appear as it's filled in (the opt-in boxes once
+   their field holds a valid address or number; the preferred-contact question
+   once both are given) fade in and push what's below down. Closed, they're
+   invisible to everyone, including keyboards and screen readers.
+   --slide-open sets the space above them when open. */
+.slide-in {
+  display: grid; grid-template-rows: 0fr; align-self: start; opacity: 0; visibility: hidden; margin-top: 0;
   transition: grid-template-rows 0.35s ease, opacity 0.35s ease, margin-top 0.35s ease, visibility 0s linear 0.35s;
 }
-/* The padding keeps the checkbox's focus ring clear of the clipping edge. */
-.field__opt-in > div { display: grid; gap: 0.35rem; min-height: 0; overflow: hidden; padding: 6px; margin: -6px; }
-.field__opt-in.is-open { grid-template-rows: 1fr; opacity: 1; visibility: visible; margin-top: 0.35rem; transition-delay: 0s; }
-@media (prefers-reduced-motion: reduce) { .field__opt-in { transition: none; } }
+/* The padding keeps focus rings clear of the clipping edge. */
+.slide-in > div { min-height: 0; overflow: hidden; padding: 6px; margin: -6px; }
+.slide-in.is-open { grid-template-rows: 1fr; opacity: 1; visibility: visible; margin-top: var(--slide-open, 0); transition-delay: 0s; }
+.field__opt-in { --slide-open: 0.35rem; }
+.field__opt-in > div { display: grid; gap: 0.35rem; }
+/* While the preferred-contact question is closed, the fields above it give
+   back the form's gap, so the question takes no space at all. */
+.contact-form__name { transition: margin-bottom 0.35s ease; }
+.contact-form__name:has(+ .contact-form__preferred:not(.is-open)) { margin-bottom: -1.1rem; }
+@media (prefers-reduced-motion: reduce) { .slide-in, .contact-form__name { transition: none; } }
 .field .choice { font-size: 0.92rem; }
 
 /* Book Now: the steps above the interest form. */

@@ -93,6 +93,7 @@
     var button = form.querySelector('button[type="submit"]');
     var reach = form.querySelectorAll("[data-reach]");
     var preferred = form.querySelector("[data-preferred]");
+    var preferredSet = preferred.querySelector("fieldset");
     var firstChoice = preferred.querySelector("input");
     // The submit handler checks the fields itself (below), so it can flag them
     // for screen readers; without JavaScript the browser still checks them.
@@ -120,8 +121,8 @@
         optIn.classList.toggle("is-open", valid(input));
         if (!valid(input)) optIn.querySelector("input").checked = false;
       });
-      preferred.hidden = count < 2;
-      preferred.disabled = count < 2;
+      preferred.classList.toggle("is-open", count === 2);
+      preferredSet.disabled = count < 2;
       firstChoice.required = count === 2;
     }
     reach.forEach(function (input) { input.addEventListener("input", update); });
