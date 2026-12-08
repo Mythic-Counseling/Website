@@ -100,12 +100,13 @@ contact:   # the Book Now page (/book-now/) and its interest form
   reach_label: "How can I reach you?"
   reach_hint: "(a phone number, an email address, or both)"
   need_contact: "Please give a phone number or an email address."
+  phone_invalid: "Please enter a phone number with its area code."
   # Asked only when both a phone number and an email address are given.
   preferred_label: "How would you prefer I contact you?"
   preferred_options: ["Phone call", "Text message", "Email"]
   service_label: "I’m interested in"
   service_placeholder: "Choose one (optional)"
-  message_label: "Anything you’d like me to know? (optional)"
+  message_label: "Tell me a bit about what's going on (optional)"
   message_hint: "Please keep health details for our first conversation."
   # Optional "How did you hear about me?" question. Edit, add or remove choices freely.
   source_label: "How did you hear about me?"
@@ -119,7 +120,8 @@ contact:   # the Book Now page (/book-now/) and its interest form
     - "The blog or newsletter"
     - "Intentional Peer Support community"
     - "Other"
-  # Opt-in boxes, shown under the Email and Phone fields.
+  # Opt-in boxes, shown under the Email and Phone fields once each holds a
+  # valid address or number.
   optin_email: "Email me the newsletter and occasional updates from the practice."
   optin_sms: "Text me occasional updates from the practice."
   optin_sms_terms: "By checking the text box, you agree to receive occasional marketing text messages from Mythic Counseling of Florida at the number above. Consent isn’t a condition of receiving services. Message and data rates may apply. Reply STOP to opt out at any time."

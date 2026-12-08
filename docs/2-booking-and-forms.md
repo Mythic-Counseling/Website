@@ -6,7 +6,7 @@ Every **Book now** button leads to the **Book Now** page (`/book-now/`). It expl
 - a phone number, an email address or both (at least one is required; with both, the visitor picks how they'd like to be contacted);
 - the service they're interested in (preselected when they came from a service page);
 - an optional message and "How did you hear about me?";
-- two optional boxes: the email newsletter, and text-message updates.
+- two optional boxes: the email newsletter (shown under Email once a valid address is typed) and text-message updates (under Phone once a valid number is typed).
 
 When someone presses **Send**, the form emails everything to **evan@mythic-counseling.com**, from **contact@mythic-counseling.com**, and clears itself. A browser can't send email by itself, so a small **Google Apps Script** on your Workspace account does the sending through Gmail: the message never passes through another company. Until the script is connected, the form opens the visitor's own email app with everything filled in, so nothing breaks in the meantime.
 

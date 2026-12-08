@@ -47,7 +47,7 @@ schema_type: AboutPage
         <div class="specialty__intro">{{ intro | markdownify }}</div>
         {%- if rest != "" %}
         <details class="specialty__more">
-          <summary><span class="when-closed">{{ copy.read_more }}</span><span class="when-open">{{ copy.read_less }}</span></summary>
+          <summary><span class="when-closed">{{ copy.read_more }}</span><span class="when-open">{{ copy.read_less }}</span><span class="visually-hidden">: {{ sp.title }}</span></summary>
           <div class="specialty__rest">{{ rest | markdownify }}</div>
         </details>
         {%- endif %}

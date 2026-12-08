@@ -312,6 +312,7 @@ content:
           - { name: reach_label, label: Phone/email question, type: string }
           - { name: reach_hint, label: Its hint, type: string }
           - { name: need_contact, label: Message when neither is given, type: string }
+          - { name: phone_invalid, label: Message when the phone number looks wrong, type: string }
           - { name: preferred_label, label: Preferred-contact question (shown when both are given), type: string }
           - { name: preferred_options, label: Its choices, type: string, list: true }
           - { name: service_label, label: Service question, type: string }

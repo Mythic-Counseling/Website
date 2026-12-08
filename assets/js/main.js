@@ -71,6 +71,16 @@
     target.focus({ preventScroll: true });
   });
 
+  // Links written in content files that open a new tab say so to screen
+  // readers, like the template-made ones do.
+  document.querySelectorAll('a[target="_blank"]').forEach(function (link) {
+    if (/new tab/.test(link.textContent)) return;
+    var note = document.createElement("span");
+    note.className = "visually-hidden";
+    note.textContent = " (opens in a new tab)";
+    link.appendChild(note);
+  });
+
   // Book Now interest form. A phone number or an email address is required,
   // and with both the visitor picks how to be contacted. With an endpoint (the
   // Google Apps Script in docs/booking-form-email.gs) the answers are posted
@@ -84,22 +94,49 @@
     var reach = form.querySelectorAll("[data-reach]");
     var preferred = form.querySelector("[data-preferred]");
     var firstChoice = preferred.querySelector("input");
-    var optIns = form.querySelectorAll("[data-opt-in]");
+    // The submit handler checks the fields itself (below), so it can flag them
+    // for screen readers; without JavaScript the browser still checks them.
+    form.noValidate = true;
 
     function filled(input) { return input.value.trim() !== ""; }
-    // At least one of phone and email; both → ask which they prefer; an
-    // opt-in box makes its own field required.
+    function phoneOk(value) {
+      var digits = value.replace(/\D/g, "");
+      return /^[\d\s().+-]+$/.test(value) && digits.length >= 10 && digits.length <= 15;
+    }
+    function valid(input) {
+      if (!filled(input)) return false;
+      if (input.dataset.reach === "phone") return phoneOk(input.value.trim());
+      return input.validity.valid && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+    }
+    // At least one of phone and email; both → ask which they prefer. Each
+    // opt-in box appears only once its field holds a valid address or number.
     function update() {
       var count = Array.prototype.filter.call(reach, filled).length;
-      reach.forEach(function (input) { input.setCustomValidity(count ? "" : form.dataset.needContact); });
-      optIns.forEach(function (box) { document.getElementById(box.dataset.optIn).required = box.checked; });
+      reach.forEach(function (input) {
+        var message = count ? "" : form.dataset.needContact;
+        if (input.dataset.reach === "phone" && filled(input) && !phoneOk(input.value.trim())) message = input.dataset.invalid;
+        input.setCustomValidity(message);
+        var optIn = input.parentNode.querySelector("[data-opt-in]");
+        optIn.hidden = !valid(input);
+        if (optIn.hidden) optIn.querySelector("input").checked = false;
+      });
       preferred.hidden = count < 2;
       preferred.disabled = count < 2;
       firstChoice.required = count === 2;
     }
     reach.forEach(function (input) { input.addEventListener("input", update); });
-    optIns.forEach(function (box) { box.addEventListener("change", update); });
     update();
+    // Flag invalid fields for screen readers; after a first attempt to send,
+    // the flags follow the visitor's corrections.
+    function flag(field) {
+      if (!field.willValidate || field.checkValidity()) field.removeAttribute("aria-invalid");
+      else field.setAttribute("aria-invalid", "true");
+    }
+    ["input", "change"].forEach(function (type) {
+      form.addEventListener(type, function () {
+        if (form.dataset.tried) form.querySelectorAll("input, select, textarea").forEach(flag);
+      });
+    });
 
     // ?service=<file name> (from a service's Book now button) preselects it.
     var wanted = new URLSearchParams(location.search).get("service");
@@ -108,6 +145,8 @@
 
     function done() {
       form.reset();
+      delete form.dataset.tried;
+      form.querySelectorAll("[aria-invalid]").forEach(function (field) { field.removeAttribute("aria-invalid"); });
       update();
       sent.hidden = false;
       sent.focus();
@@ -117,6 +156,8 @@
       e.preventDefault();
       sent.hidden = true;
       failed.hidden = true;
+      form.dataset.tried = "true";
+      form.querySelectorAll("input, select, textarea").forEach(flag);
       if (!form.reportValidity()) return;
       if (form.querySelector(".contact-form__trap input").value) return;
       var data = new FormData(form);
