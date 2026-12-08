@@ -7,7 +7,9 @@
   app addressed to site.data.settings.email instead.
 
   Visitors give a phone number, an email address, or both; with both, they
-  choose how they'd like to be contacted.
+  choose how they'd like to be contacted. The newsletter and text-message
+  opt-ins sit under the field they need, and ticking one makes that field
+  required.
 
   Param: id (unique prefix).
 {%- endcomment -%}
@@ -36,10 +38,13 @@
     <div class="field">
       <label for="{{ fid }}-email">Email</label>
       <input id="{{ fid }}-email" name="email" type="email" autocomplete="email" inputmode="email" data-reach>
+      <label class="choice"><input type="checkbox" name="newsletter_opt_in" value="Yes" data-opt-in="{{ fid }}-email"> {{ form_copy.optin_email }}</label>
     </div>
     <div class="field">
       <label for="{{ fid }}-phone">Phone</label>
       <input id="{{ fid }}-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-reach>
+      <label class="choice"><input type="checkbox" name="sms_opt_in" value="Yes" data-opt-in="{{ fid }}-phone" aria-describedby="{{ fid }}-sms-terms"> {{ form_copy.optin_sms }}</label>
+      <p class="field__hint" id="{{ fid }}-sms-terms">{{ form_copy.optin_sms_terms }}</p>
     </div>
   </fieldset>
   <fieldset class="contact-form__choices" data-preferred>
@@ -75,12 +80,6 @@
     </select>
   </div>
   {%- endif %}
-  <fieldset class="contact-form__choices">
-    <legend>{{ form_copy.optin_label }}</legend>
-    <label class="choice"><input type="checkbox" name="newsletter_opt_in" value="Yes"> {{ form_copy.optin_email }}</label>
-    <label class="choice"><input type="checkbox" name="sms_opt_in" value="Yes" aria-describedby="{{ fid }}-sms-terms"> {{ form_copy.optin_sms }}</label>
-    <p class="field__hint" id="{{ fid }}-sms-terms">{{ form_copy.optin_sms_terms }}</p>
-  </fieldset>
   <p class="contact-form__trap" aria-hidden="true"><label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
   <button class="button" type="submit">{{ form_copy.submit | default: "Submit" }}</button>
   <p class="contact-form__status" role="status" aria-live="polite" tabindex="-1" data-form-sent hidden>{{ form_copy.sent }}</p>

@@ -84,16 +84,21 @@
     var reach = form.querySelectorAll("[data-reach]");
     var preferred = form.querySelector("[data-preferred]");
     var firstChoice = preferred.querySelector("input");
+    var optIns = form.querySelectorAll("[data-opt-in]");
 
     function filled(input) { return input.value.trim() !== ""; }
+    // At least one of phone and email; both → ask which they prefer; an
+    // opt-in box makes its own field required.
     function update() {
       var count = Array.prototype.filter.call(reach, filled).length;
-      reach[0].setCustomValidity(count ? "" : form.dataset.needContact);
+      reach.forEach(function (input) { input.setCustomValidity(count ? "" : form.dataset.needContact); });
+      optIns.forEach(function (box) { document.getElementById(box.dataset.optIn).required = box.checked; });
       preferred.hidden = count < 2;
       preferred.disabled = count < 2;
       firstChoice.required = count === 2;
     }
     reach.forEach(function (input) { input.addEventListener("input", update); });
+    optIns.forEach(function (box) { box.addEventListener("change", update); });
     update();
 
     // ?service=<file name> (from a service's Book now button) preselects it.

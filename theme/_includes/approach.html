@@ -1,7 +1,8 @@
 {%- comment -%}
   "A Person-Centered…" approach copy from _data/copy.yml.
-  Param: variant ("band" renders a compact three-column strip for service
-  pages; otherwise a full section with its image, used on the Services page).
+  Param: variant ("band" renders the three paragraphs as a compact strip for
+  service pages; otherwise the heading, image and a button to the blog post
+  in `button_post`, used on the Services page).
 {%- endcomment -%}
 {%- assign a = site.data.copy.approach -%}
 {%- if include.variant == "band" -%}
@@ -29,7 +30,10 @@
     </figure>
     <div class="approach__body">
       <h2 id="approach-heading">{{ a.heading }}</h2>
-      <div class="approach__text">{{ a.body | markdownify }}</div>
+      {%- assign approach_post = site.posts | where: "url", a.button_post | first %}
+      {%- if approach_post and a.button and a.button != "" %}
+      <a class="button" href="{{ approach_post.url | relative_url }}">{{ a.button }}</a>
+      {%- endif %}
     </div>
   </div>
 </section>

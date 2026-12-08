@@ -43,10 +43,14 @@ home:
     body: "Secure a time that suits your schedule; a refined approach begins with a conversation."
     button: "Book Now"
 
-# Shown on the Services page and, collapsed, on every service page.
+# The three paragraphs show on every service page. The Services page shows the
+# heading, image and a button to the blog post at `button_post` (empty
+# `button` hides it).
 approach:
   heading: "A Person-Centered, Non-Pathologizing Alternative to Mental Health."
   image: tree-of-life-medallion
+  button: "Read my personal and professional journey"
+  button_post: "/blog/my-personal-and-professional-journey/"
   body: |  # (markdown)
     My approach to counseling brings together evidence-based therapeutic practices with a humanistic and existential understanding of personal growth and well-being. I believe therapy should be about more than simply alleviating distress or finding relief from life's difficulties; it should also create space for discovering who you are, understanding what matters to you, and building a life that feels meaningful and fulfilling.
 
@@ -85,12 +89,12 @@ contact:   # the Book Now page (/book-now/) and its interest form
     Whether you are new to counseling or looking to continue on a journey you’ve already started, making a meaningful connection with a new counselor can feel like a big undertaking. Here is how we begin.
   # The steps shown above the form.
   steps:
-    - title: "Complete the interest form"
-      text: "Share your name, the best way to reach you, and what you’re interested in. It only takes a few minutes."
-    - title: "We schedule together"
-      text: "Within 48 hours, I’ll reach out personally, by phone or email, to find a time that works for you."
-    - title: "Your first session, in person"
-      text: "We meet for the first time in person at my office."
+    - title: "Fill out the interest form"
+      text: "Tell me how to reach you and a little about what brings you here."
+    - title: "I’ll reach out to schedule"
+      text: "Within 48 hours, I’ll contact you the way you prefer to set up a time for your first session."
+    - title: "Meet me at my office"
+      text: "Your first session is in person, at my office."
   email_label: "Email"
   subject: "Interest form"   # subject of the email the form sends
   reach_label: "How can I reach you?"
@@ -115,7 +119,7 @@ contact:   # the Book Now page (/book-now/) and its interest form
     - "The blog or newsletter"
     - "Intentional Peer Support community"
     - "Other"
-  optin_label: "Stay in touch (optional)"
+  # Opt-in boxes, shown under the Email and Phone fields.
   optin_email: "Email me the newsletter and occasional updates from the practice."
   optin_sms: "Text me occasional updates from the practice."
   optin_sms_terms: "By checking the text box, you agree to receive occasional marketing text messages from Mythic Counseling of Florida at the number above. Consent isn’t a condition of receiving services. Message and data rates may apply. Reply STOP to opt out at any time."

@@ -60,7 +60,7 @@ Check the repository's **Actions** tab: a green tick means the change is live. A
 ## Writing a blog post
 
 - **Pages CMS:** Blog posts → **Add an entry** → title, summary, post → **Save**. Turn **Published** off to keep it as a draft, or set a future date to schedule it.
-- **By hand:** copy `content/_drafts/example-post.md` (it shows every formatting option) into `content/_posts/` as `YYYY-MM-DD-short-title.md`, lowercase with hyphens. The date is the publish date; the rest becomes the address, `/blog/short-title/`.
+- **By hand:** copy `content/_templates/Blog post.md` into `content/_posts/` as `YYYY-MM-DD-short-title.md`, lowercase with hyphens, and fill in the settings at the top. The date is the publish date; the rest becomes the address, `/blog/short-title/`.
 
 Each post automatically gets its own page, a card on `/blog/`, a place in the RSS feed and sitemap, and search-engine markup. The **Blog** menu link appears once the first post is published.
 

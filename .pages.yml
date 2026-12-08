@@ -265,7 +265,9 @@ content:
         fields:
           - { name: heading, type: string }
           - { name: image, label: Image key, type: string }
-          - { name: body, label: Body (markdown), type: text }
+          - { name: body, label: Body (markdown; the three paragraphs on each service page), type: text }
+          - { name: button, label: Services page button (empty hides it), type: string }
+          - { name: button_post, label: Address of the blog post the button opens, type: string }
       - name: services_page
         label: Services page
         type: object
@@ -319,9 +321,8 @@ content:
           - { name: source_label, label: '"How did you hear about me?" question', type: string }
           - { name: source_placeholder, label: Its first (empty) choice, type: string }
           - { name: source_options, label: Its choices, type: string, list: true }
-          - { name: optin_label, label: Stay-in-touch heading, type: string }
-          - { name: optin_email, label: Newsletter checkbox, type: string }
-          - { name: optin_sms, label: Text-message checkbox, type: string }
+          - { name: optin_email, label: Newsletter checkbox (under Email), type: string }
+          - { name: optin_sms, label: Text-message checkbox (under Phone), type: string }
           - { name: optin_sms_terms, label: Text-message consent wording, type: text }
           - { name: submit, label: Button, type: string }
           - { name: sent, label: Message after sending, type: string }
