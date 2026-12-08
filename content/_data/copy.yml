@@ -90,11 +90,11 @@ contact:   # the Book Now page (/book-now/) and its interest form
   # The steps shown above the form.
   steps:
     - title: "Fill out the interest form"
-      text: "Tell me how to reach you and a little about what brings you here."
+      text: "Request your free 30-minute consultation: tell me how to reach you and a little about what brings you here."
     - title: "I’ll reach out to schedule"
-      text: "Within 48 hours, I’ll contact you the way you prefer to set up a time for your first session."
-    - title: "Meet me at my office"
-      text: "Your first session is in person, at my office."
+      text: "Within 48 hours, I’ll contact you the way you prefer to set up a time for your free consultation."
+    - title: "We talk by phone"
+      text: "Your free consultation is a 30-minute phone call. If we decide to work together, our sessions take place in person at my office."
   email_label: "Email"
   subject: "Interest form"   # subject of the email the form sends
   reach_label: "How can I reach you?"
@@ -104,8 +104,6 @@ contact:   # the Book Now page (/book-now/) and its interest form
   # Asked only when both a phone number and an email address are given.
   preferred_label: "How would you prefer I contact you?"
   preferred_options: ["Phone call", "Text message", "Email"]
-  service_label: "I’m interested in"
-  service_placeholder: "Choose one (optional)"
   message_label: "Tell me a bit about what's going on (optional)"
   message_hint: "Please keep health details for our first conversation."
   # Optional "How did you hear about me?" question. Edit, add or remove choices freely.

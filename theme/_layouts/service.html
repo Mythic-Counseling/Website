@@ -28,7 +28,7 @@ layout: default
         {%- if s.action == "form" %}
         <a class="button" href="{{ s.form_url }}" target="_blank" rel="noopener">{{ s.form_label }}<span class="visually-hidden"> (opens in a new tab)</span></a>
         {%- else %}
-        {% include book-button.html service=s.slug %}
+        {% include book-button.html %}
         {%- endif %}
       </p>
       {%- if s.note %}<div class="note">{{ s.note | markdownify }}</div>{% endif %}

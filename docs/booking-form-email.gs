@@ -20,7 +20,6 @@ var FIELDS = [
   ['email', 'Email'],
   ['phone', 'Phone'],
   ['preferred_contact', 'Preferred contact'],
-  ['service', 'Interested in'],
   ['message', 'Message'],
   ['source', 'How they heard about me'],
   ['newsletter_opt_in', 'Newsletter and email updates'],

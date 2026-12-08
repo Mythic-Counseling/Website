@@ -140,11 +140,6 @@
       });
     });
 
-    // ?service=<file name> (from a service's Book now button) preselects it.
-    var wanted = new URLSearchParams(location.search).get("service");
-    var option = wanted && form.querySelector('select[name="service"] option[data-slug="' + wanted.replace(/[^\w-]/g, "") + '"]');
-    if (option) option.selected = true;
-
     function done() {
       form.reset();
       delete form.dataset.tried;

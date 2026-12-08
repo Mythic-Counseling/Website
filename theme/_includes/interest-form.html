@@ -15,7 +15,6 @@
 {%- assign fid = include.id | default: "interest" -%}
 {%- assign form_copy = site.data.copy.contact -%}
 {%- assign endpoint = site.data.settings.forms.book_endpoint | default: "" | strip -%}
-{%- assign form_services = site.services | sort: "order" -%}
 <form class="contact-form" method="post" data-interest-form
   {%- if endpoint != "" %} action="{{ endpoint }}" target="_blank" data-endpoint="{{ endpoint }}"
   {%- else %} action="mailto:{{ site.data.settings.email }}" enctype="text/plain"{% endif %}
@@ -61,15 +60,6 @@
       </div>
     </fieldset>
   </div></div>
-  <div class="field">
-    <label for="{{ fid }}-service">{{ form_copy.service_label }}</label>
-    <select id="{{ fid }}-service" name="service">
-      <option value="">{{ form_copy.service_placeholder }}</option>
-      {%- for s in form_services %}
-      <option data-slug="{{ s.slug }}">{{ s.title }}</option>
-      {%- endfor %}
-    </select>
-  </div>
   <div class="field">
     <label for="{{ fid }}-message">{{ form_copy.message_label }}</label>
     <textarea id="{{ fid }}-message" name="message" rows="5" aria-describedby="{{ fid }}-message-hint"></textarea>

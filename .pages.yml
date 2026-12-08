@@ -315,8 +315,6 @@ content:
           - { name: phone_invalid, label: Message when the phone number looks wrong, type: string }
           - { name: preferred_label, label: Preferred-contact question (shown when both are given), type: string }
           - { name: preferred_options, label: Its choices, type: string, list: true }
-          - { name: service_label, label: Service question, type: string }
-          - { name: service_placeholder, label: Its first (empty) choice, type: string }
           - { name: message_label, label: Message question, type: string }
           - { name: message_hint, label: Its hint, type: string }
           - { name: source_label, label: '"How did you hear about me?" question', type: string }

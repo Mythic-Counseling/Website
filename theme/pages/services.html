@@ -39,7 +39,7 @@ primary_image: tree-of-life-medallion
               {%- if s.action == "form" %}
               <a class="button button--small button--ghost" href="{{ s.form_url }}" target="_blank" rel="noopener">{{ s.form_label }}<span class="visually-hidden"> (opens in a new tab)</span></a>
               {%- else %}
-              {% include book-button.html class="button--small" service=s.slug %}
+              {% include book-button.html class="button--small" %}
               {%- endif %}
             </td>
           </tr>

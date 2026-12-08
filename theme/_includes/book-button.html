@@ -1,8 +1,7 @@
 {%- comment -%}
   The site's single call to action: a link to the Book Now page and its
-  interest form. Params: class (extra classes), label (defaults to
-  copy.booking.button), service (a service's file name, preselected in the
-  form's "I'm interested in" question).
+  interest form for the free consultation. Params: class (extra classes),
+  label (defaults to copy.booking.button).
 {%- endcomment -%}
-<a class="button {{ include.class }}" href="{{ '/book-now/' | relative_url }}{% if include.service %}?service={{ include.service }}{% endif %}"
+<a class="button {{ include.class }}" href="{{ '/book-now/' | relative_url }}"
    {%- if include.aria_label %} aria-label="{{ include.aria_label }}"{% endif %}>{{ include.label | default: site.data.copy.booking.button }}</a>
