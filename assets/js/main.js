@@ -72,7 +72,8 @@
   });
 
   // Links written in content files that open a new tab say so to screen
-  // readers, like the template-made ones do.
+  // readers, like the template-made ones do (sighted visitors see the ↗ that
+  // main.css adds to every such link).
   document.querySelectorAll('a[target="_blank"]').forEach(function (link) {
     if (/new tab/.test(link.textContent)) return;
     var note = document.createElement("span");
