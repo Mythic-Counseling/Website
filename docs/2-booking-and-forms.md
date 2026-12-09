@@ -18,8 +18,8 @@ Menu labels change over time; check them against Google's current help pages.
 ## 1. Account and HIPAA prerequisites
 
 1. Use a **paid Google Workspace** account on the practice domain (`evan@mythic-counseling.com`). Free `@gmail.com` accounts can't sign a BAA.
-2. As the Workspace super admin, accept the **HIPAA Business Associate Amendment**: Admin console (admin.google.com) → **Account** → **Account settings** → **Legal and compliance**.
-3. Check Google's **HIPAA Included Functionality** list for Apps Script. The emails themselves land in Gmail, which is covered. The form asks visitors to keep health details for the first conversation either way.
+2. As the Workspace super admin, accept the **HIPAA Business Associate Amendment**: Admin console (admin.google.com) → **Account** → **Account settings** → **Legal and compliance** → *Security and Privacy Additional Terms* → **Google Workspace/Cloud Identity HIPAA Business Associate Amendment** → **Review and Accept**, and answer its three questions. Take a screenshot of the accepted amendment for your records.
+3. Google's [HIPAA Included Functionality](https://workspace.google.com/terms/2015/1/hipaa_functionality/) list covers both **Apps Script** (which receives the form) and **Gmail** (where it lands), so the whole path is under the BAA once it's accepted. Add-ons and other third-party apps are not covered. The form also asks visitors to keep health details for the first conversation.
 4. Turn on 2-Step Verification for every account that can see client information.
 
 Whether HIPAA formally applies depends on whether the practice is a covered entity; confirm with a compliance adviser.
@@ -28,7 +28,7 @@ Whether HIPAA formally applies depends on whether the practice is a covered enti
 
 The emails come *from* contact@mythic-counseling.com, so that address must be one Evan's Gmail can send as. An alias is free (no extra license):
 
-1. Admin console → **Directory → Users** → Evan → **User information → Alternate email addresses (email aliases)** → add `contact` → **Save**. Mail sent to contact@ now lands in Evan's inbox too.
+1. Admin console → **Directory → Users** → click Evan's name → **Add Alternate Emails** (at the left, under the name; on some screens it's **User information → Alternate email addresses**) → **Alternate email** → type `contact` → **Save**. Mail sent to contact@ now lands in Evan's inbox too. It can take up to 24 hours to start working, though it's usually much quicker.
 2. In Gmail (as evan@): ⚙ → **See all settings → Accounts → Send mail as → Add another email address** → `contact@mythic-counseling.com`, **Treat as an alias** ticked → **Next step**. For a Workspace alias it's added straight away; if Gmail asks for verification, use the code it emails to contact@ (which arrives in the same inbox).
 
 If you skip this step, the forms still arrive, sent from evan@ instead.
@@ -49,7 +49,7 @@ If you skip this step, the forms still arrive, sent from evan@ instead.
 3. **Deploy** → copy the **Web app URL**. It looks like `https://script.google.com/macros/s/AKfycb…/exec`.
 4. **Pages CMS** → **Settings** → **Book Now form → Email-sending web app URL** → paste → **Save**. (By hand: `book_endpoint:` under `forms:` in `content/_data/settings.yml`.)
 
-If *Anyone* isn't offered in step 2, the Workspace admin settings don't allow sharing outside mythic-counseling.com. Allow it for Drive and Docs in the Admin console (**Apps → Google Workspace → Drive and Docs → Sharing settings**), then try again.
+If *Anyone* isn't offered in step 2, the Workspace admin settings don't allow sharing outside mythic-counseling.com. In the Admin console: **Apps → Google Workspace → Drive and Docs → Sharing settings → Sharing options** → turn **Sharing outside of** *(your organization)* on, and tick the option that lets users publish files on the web or make them public. Save, wait a few minutes, then try again. (This only allows sharing; nothing is shared until someone chooses to.)
 
 **Changing the script later:** paste the new code → **Save** → **Deploy → Manage deployments** → ✏️ → **Version: New version** → **Deploy**. The URL stays the same, so the site needs no change. (**New deployment** would create a new URL.)
 

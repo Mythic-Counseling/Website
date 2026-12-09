@@ -3,7 +3,7 @@
  *
  * Runs as a Google Apps Script web app on the practice's Google Workspace
  * account, so the message is sent by Gmail and never passes through another
- * company. Setup: docs/2-booking-and-forms.md, "Email the Book Now form".
+ * company. Setup: docs/2-booking-and-forms.md, sections 1 to 5.
  */
 
 // Where the forms go.
