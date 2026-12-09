@@ -300,6 +300,7 @@ content:
           - { name: heading, type: string }
           - { name: image, label: Image key, type: string }
           - { name: body, label: Introduction (markdown), type: text }
+          - { name: steps_label, label: Name of the steps for screen readers, type: string }
           - name: steps
             label: Steps above the form
             type: object

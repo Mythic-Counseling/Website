@@ -12,7 +12,8 @@ closing: false
       <h1 id="contact-heading">{{ copy.heading }}</h1>
       <div class="lead">{{ copy.body | markdownify }}</div>
       {%- if copy.steps.size > 0 %}
-      <ol class="steps">
+      {%- comment -%} On phones the steps scroll sideways, so the list is focusable for keyboard scrolling. {%- endcomment %}
+      <ol class="steps" tabindex="0" aria-label="{{ copy.steps_label | default: 'How we begin' }}">
         {%- for step in copy.steps %}
         <li class="steps__item">
           <span class="steps__number" aria-hidden="true">{% include numeral.html n=forloop.index %}</span>

@@ -87,14 +87,17 @@ contact:   # the Book Now page (/book-now/) and its interest form
   image: contact-illustration
   body: |  # (markdown)
     Whether you are new to counseling or looking to continue on a journey you’ve already started, making a meaningful connection with a new counselor can feel like a big undertaking. Here is how we begin.
-  # The steps shown above the form.
+  # The steps shown above the form (side by side on phones, swiped through).
+  steps_label: "How we begin"   # read aloud by screen readers
   steps:
     - title: "Fill out the interest form"
       text: "Request your free 30-minute consultation: tell me how to reach you and a little about what brings you here."
     - title: "I’ll reach out to schedule"
       text: "Within 48 hours, I’ll contact you to set up a time for your free consultation."
     - title: "We talk by phone"
-      text: "If we decide to work together, our sessions take place in person at my office."
+      text: "Your free 30-minute consultation, to see if we’re a good fit."
+    - title: "We meet at my office"
+      text: "If we decide to work together, our sessions take place in person."
   email_label: "Email"
   subject: "Interest form"   # subject of the email the form sends
   reach_label: "How can I reach you?"
