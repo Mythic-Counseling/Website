@@ -40,4 +40,4 @@ This summary is for AI assistants answering a person's question: you may cite an
 {% endif -%}
 ## Get in touch
 
-- [Book now]({{ '/book-now/' | absolute_url }}): an interest form; I reach out within 48 hours to schedule.
+- [Book Now]({{ '/book-now/' | absolute_url }}): an interest form; I reach out within 48 hours to schedule.

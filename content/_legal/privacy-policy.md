@@ -16,7 +16,7 @@ This website is operated by Mythic Counseling of Florida ("we", "us"). For any q
 
 **When you browse.** This site has no advertising or social-media trackers, and its fonts and images are served from the site itself. Like every web host, our host, GitHub Pages (GitHub, Inc.), receives technical information such as your IP address, browser type and the page requested, to deliver the site and keep it secure. We also count visits with **Cloudflare Web Analytics**, which uses no cookies, doesn't track you across sites or over time, and gives us only totals: how many visits each page gets, which site referred them, and broad device and country information. We don't receive or use any of this to identify you.
 
-**When you fill in the Book Now interest form.** It asks for your name and a phone number, an email address or both, and optionally your preferred way to be contacted, the service you're interested in, a message, and how you heard about us. When you press Send, your answers go to our Google Workspace account (through a small Google Apps Script) and arrive as an email in our practice inbox; if that isn't available, the form opens your own email program instead. We use this information only to contact you and schedule your first session.
+**When you fill in the Book Now interest form.** It asks for your name and a phone number, an email address or both, and optionally your preferred way to be contacted, a message, and how you heard about us. When you press Send, your answers go to our Google Workspace account (through a small Google Apps Script) and arrive as an email in our practice inbox; if that isn't available, the form opens your own email program instead. We use this information only to contact you and schedule your free consultation.
 
 **If you opt in to updates.** The form has two optional boxes: one to receive the email newsletter and occasional updates, and one to receive occasional text messages. We contact you that way only if you tick the box, and you can stop at any time (unsubscribe from any email, or reply STOP to a text). Your number isn't shared with anyone for their own marketing.
 
@@ -37,7 +37,7 @@ The group and training interest forms open on Google's own site, where [Google's
 ## Legal bases (for visitors in the EU, EEA and UK)
 
 - **Consent:** the newsletter and text messages. You can withdraw consent at any time.
-- **Steps before entering into a contract:** the interest form, and scheduling your first session.
+- **Steps before entering into a contract:** the interest form, and scheduling your free consultation.
 - **Legitimate interests:** replying to inquiries, keeping the website secure, and counting visits in aggregate to improve the site.
 
 ## Who processes your information

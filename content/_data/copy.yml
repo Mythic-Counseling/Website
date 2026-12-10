@@ -24,7 +24,7 @@ home:
     heading: "My Philosophy"
     image: tree-of-life-profile-emblem
     body: |  # (markdown)
-      I believe that people are more than the diagnoses they carry or the experiences they have endured. I believe that what we often understand as “symptoms” are often an understandable human response to stressful and sometimes traumatic circumstances. I believe in the inherent worth and dignity of every person who walks through my door. I approach each individual with the understanding that they are doing the best they can with the experiences they have had and the tools available to them.
+      I believe that people are more than the diagnoses they carry or the experiences they have endured. I believe that what we often understand as “symptoms” are an understandable human response to stressful and sometimes traumatic circumstances. I believe in the inherent worth and dignity of every person who walks through my door. I approach each individual with the understanding that they are doing the best they can with the experiences they have had and the tools available to them.
 
       I believe that well-being is an art—one cultivated through knowledge, intentional self-reflection, a deeper understanding of our lived experiences, and the transformative potential of genuine human connection. It is not simply the absence of suffering, but the ongoing process of discovering who we are, recognizing who we wish to become, and developing the capacity to live a life that feels meaningful, authentic, and wholly our own.
     # A short quotation (fair use) from Camus' essay, Justin O'Brien translation.
@@ -37,8 +37,8 @@ home:
     body: "If you would like to learn more about the path that led me into the mental health field and the experiences that shape the way I approach counseling, you can read more about them here."
     button: "Explore"
   reserve:
-    heading: "Reserve Your Consultation"
-    body: "Secure a time that suits your schedule; a refined approach begins with a conversation."
+    heading: "Begin With a Free Consultation"
+    body: "Send a short interest form, and I’ll reach out within 48 hours to schedule a free 30-minute phone call."
     button: "Book Now"
 
 # The three paragraphs show on every service page. The Services page shows the
@@ -81,7 +81,7 @@ about:
   read_less: "Show less"
 
 contact:   # the Book Now page (/book-now/) and its interest form
-  heading: "Begin Your Path to A More Actualized Self"
+  heading: "Begin Your Path to a More Actualized Self"
   image: contact-illustration
   body: |  # (markdown)
     Whether you are new to counseling or looking to continue on a journey you’ve already started, making a meaningful connection with a new counselor can feel like a big undertaking. Here is how we begin.
@@ -90,7 +90,7 @@ contact:   # the Book Now page (/book-now/) and its interest form
   steps:
     - title: "Fill out the interest form"
       text: "Tell me how to reach you and a little about what brings you here."
-    - title: "We'll schedule"
+    - title: "We’ll schedule"
       text: "Within 48 hours, I’ll contact you to set up a time for your free consultation."
     - title: "We talk by phone"
       text: "Your free 30-minute consultation, to see if we’re a good fit."
@@ -105,7 +105,7 @@ contact:   # the Book Now page (/book-now/) and its interest form
   # Asked only when both a phone number and an email address are given.
   preferred_label: "How would you prefer I contact you?"
   preferred_options: ["Phone call", "Text message", "Email"]
-  message_label: "Tell me a bit about what's going on (optional)"
+  message_label: "Tell me a bit about what’s going on (optional)"
   message_hint: "Please keep health details for our first conversation."
   # Optional "How did you hear about me?" question. Edit, add or remove choices freely.
   source_label: "How did you hear about me?"
@@ -131,9 +131,9 @@ contact:   # the Book Now page (/book-now/) and its interest form
 # Numbering style for the specialty and approach cards: roman, greek or runes.
 numerals: roman
 
-# Every "Book now" button links to the Book Now page.
+# Every "Book Now" button links to the Book Now page.
 booking:
-  button: "Book now"
+  button: "Book Now"
 
 # Band shown above the footer on inner pages.
 closing:

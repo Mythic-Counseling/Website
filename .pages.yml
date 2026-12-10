@@ -332,7 +332,7 @@ content:
         type: select
         options: { values: [roman, greek, runes] }
       - name: booking
-        label: Book now buttons
+        label: Book Now buttons
         type: object
         fields:
           - { name: button, label: Button text used site-wide, type: string }

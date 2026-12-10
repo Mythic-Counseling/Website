@@ -1,10 +1,10 @@
 ---
 # Menu, page title and search-result title
-title: 30 Minute Free Consultation
+title: 30-Minute Free Consultation
 # Main heading on the page and on cards
-heading: Free Initial 30 Minute Consultation
+heading: Free Initial 30-Minute Consultation
 order: 1
-description: "An introductory one-on-one session to get to know one another and develop a personalized wellness roadmap. Free, 30 minutes, in Florida."
+description: "An introductory one-on-one phone call to get to know one another and develop a personalized wellness roadmap. Free, 30 minutes, in Florida."
 duration: 30 minutes
 price_label: Free
 price: "0"
@@ -15,4 +15,4 @@ emblem: olive-cairn-emblem
 action: book
 service_type: Counseling consultation
 ---
-An introductory one-on-one session to get to know one another. If you decide to work with me, we will develop a personalized wellness roadmap.
+An introductory one-on-one phone call to get to know one another. If you decide to work with me, we will develop a personalized wellness roadmap.

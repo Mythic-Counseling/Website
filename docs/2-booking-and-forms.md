@@ -1,6 +1,6 @@
 # 2. The Book Now form and Google Workspace
 
-Every **Book now** button leads to the **Book Now** page (`/book-now/`). It's for the **free 30-minute phone consultation** (group counseling and IPS training use their own Google Forms, section 7). It explains the three steps (interest form → you reach out within 48 hours to schedule → the consultation by phone; sessions after that are in person at the office) and has the interest form:
+Every **Book Now** button leads to the **Book Now** page (`/book-now/`). It's for the **free 30-minute phone consultation** (group counseling and IPS training use their own Google Forms, section 7). It explains the three steps (interest form → you reach out within 48 hours to schedule → the consultation by phone; sessions after that are in person at the office) and has the interest form:
 
 - name;
 - a phone number, an email address or both (at least one is required; with both, the visitor picks how they'd like to be contacted);
