@@ -69,7 +69,7 @@ services_page:
 about:
   heading: "About Me"
   body: |  # (markdown)
-    My therapeutic approach blends evidence based traditional mental health modalities, humanistic alternatives to the mainstream system, and my own lived experience with mental health challenges. 
+    My therapeutic approach blends evidence based traditional mental health modalities, humanistic alternatives to the mainstream system, and my own lived experience navigating the mental health system. 
   # Link under the introduction to the blog post telling the full story. The
   # post is content/_posts/2026-12-08-my-personal-and-professional-journey.md;
   # empty `journey_link` hides the link.
