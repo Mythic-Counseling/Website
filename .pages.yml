@@ -247,6 +247,7 @@ content:
               - { name: quote, type: text }
               - { name: quote_source, type: string }
           - name: journey
+            label: My Specialties band
             type: object
             fields:
               - { name: heading, type: string }

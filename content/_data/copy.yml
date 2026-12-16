@@ -31,10 +31,10 @@ home:
     # Delete both lines to hide the quote.
     quote: "The struggle itself toward the heights is enough to fill a man’s heart. One must imagine Sisyphus happy."
     quote_source: "Albert Camus, The Myth of Sisyphus"
-  journey:
-    heading: "My Journey"
+  journey:   # the "My Specialties" band; its button opens the specialties on the About page
+    heading: "My Specialties"
     image: moon-laurel-crest
-    body: "If you would like to learn more about the path that led me into the mental health field and the experiences that shape the way I approach counseling, you can read more about them here."
+    body: "Learn more about the areas I specialize in and how my own lived experience shapes the way I work with them."
     button: "Explore"
   reserve:
     heading: "Begin With a Free Consultation"
